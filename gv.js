@@ -9968,7 +9968,8 @@ var WG_CONFIG = {
     veil.classList.add("on");
     d.documentElement.classList.add("gv-veil-open");
     btn.setAttribute("aria-expanded", "true");
-    setTimeout(function () { var f = q(".gv-veil-row a", veil); if (f) f.focus({ preventScroll: true }); }, 350);
+    veil.setAttribute("tabindex", "-1");
+    setTimeout(function () { veil.focus({ preventScroll: true }); }, 350);
     d.addEventListener("keydown", key);
   }
   function close() {

@@ -4422,8 +4422,9 @@ html body .wg-topbar .menuwrap > ul > li.av-m-account::before{display:none!impor
 
 /* i link: solo parole, e un filo di luce che li taglia */
 .wg-topbar ul.right>li.wg-nav>a{height:72px!important; padding:0 18px!important; gap:0!important; font:400 12.5px/1 var(--f-title)!important; letter-spacing:.26em!important; text-transform:uppercase!important; color:var(--soft)!important; background:none!important; border:0!important; box-shadow:none!important}
-.wg-topbar ul.right>li.wg-nav>a .wg-ico{display:none!important}
-.wg-topbar ul.right>li.wg-nav>a .wg-nav-label{display:inline!important}
+html body .wg-topbar.wg-topbar.wg-topbar ul.right>li.wg-nav>a .wg-ico{display:none!important}
+html body .wg-topbar.wg-topbar.wg-topbar ul.right>li.wg-nav>a .wg-nav-label{display:inline!important}
+html body .wg-topbar.wg-topbar.wg-topbar ul.right>li.wg-nav{border:0!important; padding:0!important}
 .wg-topbar ul.right>li.wg-nav>a::after{content:''!important; position:absolute; left:50%!important; right:50%!important; width:auto!important; bottom:22px!important; height:1px; margin:0!important; background:var(--sun)!important; box-shadow:0 0 7px 1px rgba(var(--sun-rgb),.85)!important; opacity:1!important; transform:none!important; transition:left .4s cubic-bezier(.6,0,.2,1), right .4s cubic-bezier(.6,0,.2,1)!important}
 .wg-topbar ul.right>li.wg-nav>a:hover::after, .wg-topbar ul.right>li.wg-nav>a:focus-visible::after{left:12px!important; right:12px!important}
 .wg-topbar ul.right>li.wg-nav>a:hover{color:var(--text-strong)!important}
@@ -4456,6 +4457,8 @@ html body .wg-topbar .menuwrap > ul > li.menu, html body .wg-topbar .menuwrap > 
 }
 
 /* ---------- il velo: il menu a tutto schermo ---------- */
+.wg-topbar a:focus:not(:focus-visible), .wg-topbar button:focus:not(:focus-visible), .gv-veil:focus, .gv-veil a:focus:not(:focus-visible), .gv-veil button:focus:not(:focus-visible){outline:none!important; box-shadow:none!important}
+.gv-veil a:focus-visible, .gv-veil button:focus-visible{outline:1px solid #c8a45a!important; outline-offset:4px}
 .gv-veil{text-align:left; position:fixed; inset:0; z-index:2147482000; display:flex; flex-direction:column; padding:0 clamp(18px,4vw,56px) 28px; color:#ece6d6; background:#040405; overflow-y:auto;
  clip-path:circle(0 at var(--vx,95%) var(--vy,36px)); visibility:hidden; transition:clip-path .95s cubic-bezier(.7,0,.2,1), visibility 0s .95s}
 .gv-veil.on{clip-path:circle(150vmax at var(--vx,95%) var(--vy,36px)); visibility:visible; transition:clip-path .95s cubic-bezier(.7,0,.2,1), visibility 0s}
@@ -4525,11 +4528,11 @@ html.wg-light .gv-veil-who b{color:#1c1a17}
 .av-cat-fjerda{--engr:url("https://upload.wikimedia.org/wikipedia/commons/b/bb/Dore-I_had_done_a_hellish_thing.jpg")}
 
 /* ---------- homepage: l'atto in corso ---------- */
-.gv-act{position:relative; display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,1fr); min-height:360px; margin:0 0 34px; overflow:hidden; border:1px solid var(--line3); background:var(--panel)}
-.gv-act-img{position:relative; min-height:300px; background:#777 url("https://upload.wikimedia.org/wikipedia/commons/a/a9/Inferno_Canto_3_Charon_strikes_lines_107-108.jpg") center 45% / cover no-repeat; background-blend-mode:luminosity; filter:contrast(1.1) brightness(.85)}
+html body .gv-act{position:relative; display:grid!important; grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)!important; min-height:360px; margin:0 0 34px; overflow:hidden; border:1px solid var(--line3); background:var(--panel)}
+html body .gv-act > .gv-act-img{position:relative; display:block!important; width:100%!important; height:100%!important; min-width:0; min-height:300px!important; background:#777 url("https://upload.wikimedia.org/wikipedia/commons/a/a9/Inferno_Canto_3_Charon_strikes_lines_107-108.jpg") center 12% / 118% auto no-repeat; background-blend-mode:luminosity; filter:contrast(1.1) brightness(.85)}
 html.wg-light .gv-act-img{filter:contrast(1.05) brightness(1)}
 .gv-act-img::after{content:''; position:absolute; inset:0; background:linear-gradient(90deg, transparent 55%, var(--panel)), var(--engrave); mix-blend-mode:normal}
-.gv-act-t{position:relative; display:flex; flex-direction:column; justify-content:center; gap:14px; padding:38px 42px}
+html body .gv-act-t{text-align:left!important; align-items:flex-start; position:relative; display:flex; flex-direction:column; justify-content:center; gap:14px; padding:38px 42px}
 .gv-act-t h2{margin:0!important; font:400 clamp(38px,4.4vw,58px)/1 var(--f-display)!important; color:var(--text-strong)!important}
 .gv-act-t h2 em{font-style:italic; color:var(--gold-text)}
 .gv-act-l{margin:0!important; font:400 18px/1.6 var(--f-text); color:var(--soft)}
@@ -4538,8 +4541,8 @@ html.wg-light .gv-act-img{filter:contrast(1.05) brightness(1)}
 .gv-clock svg{width:34px; height:34px}
 .gv-clock .seg{fill:transparent; stroke:var(--gold); stroke-width:1}
 .gv-clock .seg.on{fill:var(--gold)}
-.gv-act-cta{display:flex; flex-wrap:wrap; gap:10px; margin-top:6px}
+.gv-act-cta{display:flex; flex-wrap:wrap; justify-content:flex-start!important; gap:10px; margin-top:6px}
 .gv-act-cr{position:absolute; left:12px; bottom:8px; z-index:2; font:italic 12px var(--f-title); color:rgba(246,239,225,.65)}
-@media (max-width:860px){.gv-act{grid-template-columns:1fr} .gv-act-img::after{background:linear-gradient(180deg, transparent 50%, var(--panel)), var(--engrave)} .gv-act-t{padding:26px 22px}}
+@media (max-width:860px){html body .gv-act{grid-template-columns:1fr!important} .gv-act-img::after{background:linear-gradient(180deg, transparent 50%, var(--panel)), var(--engrave)} .gv-act-t{padding:26px 22px}}
 .gv-faces{display:none!important}
 
