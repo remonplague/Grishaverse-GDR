@@ -1963,7 +1963,7 @@ var WG_CONFIG = {
         (quote ? "<blockquote>" + esc(quote) + "</blockquote>" : "");
       h += '<dl class="ex-ds-data">';
       [
-        ["Ordine", v.name || c.villaggio, v.f],
+        ["Ordine", c.villaggio || v.name, v.f],
         ["Classe", k ? k.n : c.classe],
         ["Nazione", c.natale],
         ["Fazione", c.regno],
@@ -3378,7 +3378,7 @@ var WG_CONFIG = {
       if (!sheet.ok) h += '<p class="al-me-wait">Scheda in attesa di approvazione</p>';
       var age = c.eta ? (/^[0-9]+$/.test(String(c.eta).trim()) ? String(c.eta).trim() + " anni" : c.eta) : "";
       var facts = [
-        ["Ordine", v.name || c.villaggio],
+        ["Ordine", c.villaggio || v.name],
         ["Classe", ((window.gvClass && window.gvClass(c)) || {}).n || c.classe],
         ["Fazione", c.regno],
         ["Nazione", c.natale],

@@ -4333,4 +4333,24 @@ html.wg-light .gv-face-p small{color:color-mix(in srgb, var(--vc) 60%, #000)}
    GRISHAVERSE - ritocchi
    ===================================================================== */
 .board .big_list>li.wg-card{position:relative}
+/* le sezioni: prima il titolo, poi la descrizione, i sottoforum e in fondo l'ultimo messaggio */
+.board .big_list>li.wg-card{display:flex!important; flex-direction:column}
+.board .big_list>li.wg-card .wg-card-title{order:1; text-align:left!important; text-transform:none!important; padding:16px 22px 2px!important}
+.board .big_list>li.wg-card .wg-card-desc{order:2; text-align:left!important; padding:5px 22px 14px!important}
+.board .big_list>li.wg-card .wg-chips{order:3; justify-content:flex-start!important; padding:0 22px 14px!important}
+.board .big_list>li.wg-card .wg-card-bar{order:4; margin-top:auto; border-top:1px solid var(--line)!important; border-bottom:0!important; padding-left:22px!important}
+/* meno vuoto sotto i titoli dei gruppi */
+.board .mback_center{height:auto!important; min-height:0!important; padding:62px 0 46px!important; box-sizing:border-box}
+#forum .container>.board .mback_center{height:auto!important; padding:58px 0 42px!important}
+.board>li.skin_tbl>ul.big_list, .board>li.skin_tbl .big_list{margin-top:0!important}
+/* la Faglia: buio, ma si intravede la sabbia */
+#f65123403.wg-card::before{filter:grayscale(1) brightness(.5) contrast(1.15)!important}
+/* la scheda: ForumFree centra e restringe i div dentro i messaggi, qui no */
+.gv-ds .gv-tracks>div, .gv-ds .gv-atts>div, .gv-ds .in-build>div, .gv-ds .gv-att>div, .gv-ds .ex-ds-data>div, .gv-ds .gv-act, .gv-ds .gv-amp{margin:0!important}
+.gv-ds .gv-tracks, .gv-ds .gv-atts, .gv-ds .in-build{width:100%!important}
+.gv-ds .gv-tr{width:auto!important; min-width:0}
+.gv-ds .gv-tr, .gv-ds .gv-tr *{text-align:left!important}
+.gv-stats.is-mini .gv-atts>div, .gv-stats.is-mini .gv-act{margin:0!important}
+.gv-stats.is-mini, .gv-stats.is-mini *{text-align:left}
+.gv-ds .gv-plate{background:var(--brass)!important}
 
