@@ -42,7 +42,7 @@ personaggio, tutte le regole di Blades in the Dark e One More Notch, colpi e tem
 la Squadra della Seconda Armata), diciassette classi con tutte le abilita', fazioni, glossario e crediti. Un capitolo
 per pagina (frecce, tasti, scorrimento col dito), indice, link interni che scivolano e fanno brillare il paragrafo,
 glossario al passaggio del mouse, ricerca, prova dei dadi, classi filtrabili e un costruttore di schede.
-Si linka con `#libro/` seguito dall'ancora (per esempio `#libro/stress`, `#libro/cl-spaccacuori`).
+Sul forum: la discussione in evidenza "Il Libro della Piccola Scienza" nel Manuale, e la sezione **Registro delle compagnie** (f65123509) nello Schedario, con la guida in evidenza. Si linka con `#libro/` seguito dall'ancora (per esempio `#libro/stress`, `#libro/cl-spaccacuori`).
 Il testo si genera da Markdown: sorgenti e istruzioni in `libro/sorgenti/`.
 
 ## L'identita' (versione 1)

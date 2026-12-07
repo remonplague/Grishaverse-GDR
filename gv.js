@@ -279,6 +279,7 @@ var WG_CONFIG = {
     f65123397: { img: olfPhoto("1643377525032-0fb68a40f237"), quote: "L’inchiostro è ancora fresco." },
     f65123398: { img: olfPhoto("1785665358955-14b475b2750a"), quote: "Un volto per ogni nome. I Sarti, qui, non servono." },
     f65123399: { img: olfPhoto("1576017529234-75b412410b4c"), quote: "Fratelli d’orfanotrofio, compagni d’arme, debiti e vecchi amori." },
+    f65123509: { img: olfPhoto("1508107536691-b1449928187d"), quote: "Nessuno attraversa la Faglia da solo." },
     f65123400: { img: olfPhoto("1705352335150-86059343dca1"), quote: "Il Gran Palazzo brilla tutta la notte. Fuori dal fossato, la città ha freddo." },
     f65123401: { img: olfPhoto("1729189229449-f30432728feb"), quote: "Cupole d’oro, legno scolpito e un generale che non dorme mai." },
     f65123402: { img: olfPhoto("1787994981540-c79a845d75a7"), quote: "Tende, fango e moli di sabbia: l’ultima città prima del buio." },
@@ -9899,7 +9900,7 @@ var WG_CONFIG = {
     ["VI", "Kerch", "/?c=65123406", "Ketterdam e i porti"],
     ["III", "Lo Schedario", "/?f=65123395", "schede, volti, legami"],
     ["VII", "Fjerda", "/?c=65123410", "Djerholm e il nord"],
-    ["IV", "Le compagnie", "#libro/compagnie", "bande, squadre, confraternite"],
+    ["IV", "Le compagnie", "/?f=65123509", "il registro delle bande e delle squadre"],
     ["VIII", "Il mondo", "/?c=65123412", "Shu Han · Novyi Zem · il mare"],
     ["", "Il Samovar", "/?f=65123416", "fuori dal gioco"],
     ["", "Prestavolti", "/?f=65123398", "i volti già presi"]
