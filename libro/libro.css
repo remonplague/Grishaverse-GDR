@@ -7,6 +7,8 @@ html.lb-open{overflow:hidden}
  font:400 18px/1.62 var(--f-text,'Crimson Pro',Georgia,serif);opacity:0;transform:scale(.985);transition:opacity .32s ease,transform .32s cubic-bezier(.2,.8,.2,1)}
 .lb-wrap.is-in{opacity:1;transform:none}
 .lb-wrap[hidden]{display:none}
+.lb-wrap{text-align:left!important; justify-items:stretch!important}
+.lb-wrap>*{width:100%!important; max-width:none!important; justify-self:stretch!important; margin:0!important}
 .lb-wrap::before{content:"";position:absolute;inset:0;pointer-events:none;background:var(--grain,none);opacity:.7;z-index:0}
 .lb-wrap>*{position:relative;z-index:1}
 .lb-wrap *,.lb-wrap *::before,.lb-wrap *::after{box-sizing:border-box}
@@ -51,7 +53,7 @@ html.lb-open{overflow:hidden}
 .lb-side li ol a:hover{color:var(--text-strong,#f6efe1)}
 .lb-side li ol a.is-here{color:var(--gold-text,#d9b977);transform:translateX(4px)}
 .lb-stage{overflow-y:auto;scroll-behavior:auto;outline:none;scrollbar-width:thin}
-.lb-pages{max-width:780px;margin:0 auto;padding:56px 38px 120px}
+.lb-pages{max-width:780px;margin:0 auto!important;padding:56px 38px 120px}
 .lb-loading{margin:20vh 0;text-align:center;font:italic 20px var(--f-title,serif);color:var(--muted,#a2998a)}
 
 /* ---- la pagina */
@@ -64,7 +66,7 @@ html.lb-open{overflow:hidden}
 .lb-chh::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold,#c8a45a) 30%,var(--gold,#c8a45a) 70%,transparent)}
 .lb-num{display:block;margin:0 0 10px;font:400 14px var(--f-mono,monospace);letter-spacing:.4em;color:var(--gold-text,#d9b977)}
 .lb-chh h2{margin:0;font:400 clamp(40px,6vw,64px)/1.02 var(--f-display,'Playfair Display',serif);color:var(--text-strong,#f6efe1);letter-spacing:-.01em}
-.lb-chh p{margin:12px 0 0;font:italic 19px var(--f-title,serif);color:var(--muted,#a2998a)}
+.lb-chh p{margin:14px 0 0!important;font:italic 19px var(--f-title,serif);color:var(--muted,#a2998a)}
 .lb-ch h3{position:relative;margin:58px 0 16px;padding-top:22px;font:400 30px/1.15 var(--f-display,'Playfair Display',serif);color:var(--text-strong,#f6efe1);scroll-margin-top:20px}
 .lb-ch h3::before{content:"";position:absolute;top:0;left:0;width:56px;height:1px;background:var(--gold,#c8a45a)}
 .lb-ch h3::after{content:"";position:absolute;top:-3px;left:60px;width:7px;height:7px;transform:rotate(45deg);border:1px solid var(--gold,#c8a45a)}
