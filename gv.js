@@ -178,15 +178,18 @@ var WG_CONFIG = {
   banner: "",
   banners: [],
   nav: [
-    { label: "Manuale", href: "/?f=65123394", icon: "book" },
+    { label: "Il Libro", href: "#libro", icon: "book" },
+    { label: "Bacheca", href: "/?f=65102363", icon: "bell" },
     { label: "Schedario", href: "/?f=65123395", icon: "scroll" },
+    { label: "Il Samovar", href: "/?f=65123416", icon: "samovar" },
   ],
   railLogo: "",
   rail: [
     { group: "Grishaverse" },
     { label: "Home", href: "/", icon: "home" },
     { label: "Bacheca", href: "/?f=65102363", icon: "bell" },
-    { label: "Il Manuale", href: "/?f=65123394", icon: "book" },
+    { label: "Il Libro", href: "#libro", icon: "book" },
+    { label: "Il Manuale", href: "/?f=65123394", icon: "scroll" },
     { label: "Schedario", href: "/?f=65123395", icon: "scroll" },
     { group: "Il gioco" },
     { label: "Personaggi", href: "/?act=Members", icon: "users" },
@@ -508,6 +511,8 @@ var WG_CONFIG = {
             .join("")
         : '<i class="is-none">nessuno, per ora</i>') +
       "</span><em>" + tr.length + " / 4</em></div>" +
+      (c.ferite && !/^(nessun|-|0)/i.test(c.ferite) ? '<div class="gv-tr gv-tr-harm"><small>Ferite</small><span class="gv-trauma-l">' + String(c.ferite).split(/\s*[;,]\s*/).filter(Boolean).map(function (t) { return "<i>" + olfEsc(t) + "</i>"; }).join("") + "</span></div>" : "") +
+      (!isNaN(snum(c.xp)) ? '<div class="gv-tr gv-tr-coin"><small>Esperienza</small><b>' + snum(c.xp) + "</b><em>su 8</em></div>" : "") +
       (!isNaN(mon) ? '<div class="gv-tr gv-tr-coin"><small>Monete</small><b>' + mon + "</b><em>in tasca</em></div>" : "") +
       (!isNaN(ris) ? '<div class="gv-tr gv-tr-coin"><small>Riserva</small><b>' + ris + "</b><em>nascosta</em></div>" : "") +
       "</div></div>"
@@ -1970,6 +1975,7 @@ var WG_CONFIG = {
         ["Occupazione", c.casata],
         ["Età", age],
         ["Residenza", c.residenza],
+        ["Compagnia", /^(nessun|-)/i.test(c.compagnia || "") ? "" : c.compagnia],
         ["Volto", volto],
       ].forEach(function (t) {
         if (!t[1]) return;
@@ -5201,6 +5207,9 @@ var WG_CONFIG = {
     ["vizio", "Vizio"],
     ["eta", "Età"],
     ["residenza", "Residenza"],
+    ["compagnia", "Compagnia"],
+    ["ferite", "Ferite"],
+    ["xp", "Esperienza"],
     ["cacciare", "Cacciare"],
     ["studiare", "Studiare"],
     ["osservare", "Osservare"],
@@ -5240,6 +5249,10 @@ var WG_CONFIG = {
     lavoro: "casata",
     ruolo: "casata",
     retroterra: "bg",
+    crew: "compagnia",
+    banda: "compagnia",
+    harm: "ferite",
+    esperienze: "xp",
     vice: "vizio",
     luogo: "residenza",
     hunt: "cacciare",
@@ -9834,4 +9847,199 @@ var WG_CONFIG = {
       } catch (e) {}
     });
   });
+})();
+
+
+/* =====================================================================
+   GRISHAVERSE - VERSIONE 2 · LA FAGLIA
+   Il menu a tutto schermo (il velo), le sezioni di gioco come icone ad arco,
+   le incisioni sulle regioni. Il Libro si apre da qui (#libro).
+   ===================================================================== */
+(function () {
+  "use strict";
+  var W = window, d = document;
+  if (W.GV_FAGLIA) return;
+  W.GV_FAGLIA = 1;
+  function q(s, r) { return (r || d).querySelector(s); }
+  function qa(s, r) { return Array.prototype.slice.call((r || d).querySelectorAll(s)); }
+  function esc(s) { return String(s || "").replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function safe(fn) { try { fn(); } catch (e) { if (W.console) console.warn("[gv-faglia]", e); } }
+
+  /* il libro: le porte d'ingresso */
+  safe(function () {
+    var s = q('script[src*="Grishaverse-GDR@"][src*="gv.js"]');
+    if (s && !W.GV_LIBRO_BASE) W.GV_LIBRO_BASE = s.src.replace(/gv\.js.*$/, "") + "libro/";
+    if (!W.GV_LIBRO_APRI && W.GV_LIBRO_BASE) {
+      W.GV_LIBRO_APRI = 1;
+      var need = function () {
+        if (W.GVLibro || need.on) return;
+        need.on = 1;
+        var l = d.createElement("link"); l.rel = "stylesheet"; l.href = W.GV_LIBRO_BASE + "libro.css"; d.head.appendChild(l);
+        var j = d.createElement("script"); j.src = W.GV_LIBRO_BASE + "libro.js"; d.head.appendChild(j);
+      };
+      W.GVLibroApri = function (a) { if (W.GVLibro) return W.GVLibro.open(a); location.hash = "#libro" + (a ? "/" + a : ""); need(); };
+      if (/^#libro/.test(location.hash)) need();
+      W.addEventListener("hashchange", function () { if (/^#libro/.test(location.hash)) need(); });
+      d.addEventListener("click", function (e) {
+        if (W.GVLibro) return;
+        var a = e.target.closest && e.target.closest('a[href*="#libro"]');
+        if (!a) return;
+        var h = a.getAttribute("href"), i = h.indexOf("#libro"), p = h.slice(0, i).replace(/^https?:\/\/[^/]+/, "");
+        if (p && p !== location.pathname && p !== location.pathname + location.search) return;
+        e.preventDefault(); location.hash = h.slice(i); need();
+      });
+    }
+  });
+
+  /* ---------------------------------------------------------- il velo */
+  var LINKS = [
+    ["I", "Il Libro", "#libro", "manuale, regole, classi"],
+    ["V", "Ravka", "/?c=65123400", "Os Alta · la Faglia · le province"],
+    ["II", "La Bacheca", "/?f=65102363", "avvisi, eventi, assenze"],
+    ["VI", "Kerch", "/?c=65123406", "Ketterdam e i porti"],
+    ["III", "Lo Schedario", "/?f=65123395", "schede, volti, legami"],
+    ["VII", "Fjerda", "/?c=65123410", "Djerholm e il nord"],
+    ["IV", "Le compagnie", "#libro/compagnie", "bande, squadre, confraternite"],
+    ["VIII", "Il mondo", "/?c=65123412", "Shu Han · Novyi Zem · il mare"],
+    ["", "Il Samovar", "/?f=65123416", "fuori dal gioco"],
+    ["", "Prestavolti", "/?f=65123398", "i volti già presi"]
+  ];
+  var veil, btn, last;
+  function proxy(sel) { var el = q(sel); if (el) { close(); setTimeout(function () { el.click(); }, 60); } }
+  function build() {
+    if (veil) return;
+    veil = d.createElement("div");
+    veil.className = "gv-veil";
+    veil.setAttribute("role", "dialog");
+    veil.setAttribute("aria-modal", "true");
+    veil.setAttribute("aria-label", "Menu del Grishaverse");
+    veil.hidden = true;
+    var me = q(".wg-topbar .av-m-account > a"), msg = q(".wg-topbar .av-m-msg > a");
+    var who = q(".olf-who-t b, .olf-who-t strong") || q(".olf-who-t");
+    var name = who ? who.textContent.replace(/^Gioca come/i, "").trim() : "";
+    var logged = !!me;
+    veil.innerHTML =
+      '<div class="gv-veil-top"><a class="gv-veil-brand" href="/">Grishaverse</a>' +
+      '<button type="button" class="gv-veil-x" aria-label="Chiudi il menu">Chiudi<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3l14 14M17 3L3 17"/></svg></button></div>' +
+      '<nav class="gv-veil-grid" aria-label="Sezioni">' +
+      LINKS.map(function (l, i) {
+        return '<div class="gv-veil-row" style="transition-delay:' + (0.18 + i * 0.04).toFixed(2) + 's"><i>' + l[0] + '</i><a class="gv-cut" href="' + l[2] + '">' + esc(l[1]) + "</a><small>" + esc(l[3]) + "</small></div>";
+      }).join("") + "</nav>" +
+      '<div class="gv-veil-foot">' +
+      (logged ? '<span class="gv-veil-who">Gioca come &middot; <b>' + esc(name || "scegli un personaggio") + "</b></span>" : '<span class="gv-veil-who">Benvenuto, viaggiatore</span>') +
+      '<span class="gv-veil-links">' +
+      (logged
+        ? '<a class="gv-cut" href="' + esc(me.getAttribute("href")) + '">Profilo</a>' +
+          (msg ? '<a class="gv-cut" href="' + esc(msg.getAttribute("href")) + '">Posta</a>' : "") +
+          '<button type="button" class="gv-cut" data-v="who">Cambia personaggio</button>' +
+          '<button type="button" class="gv-cut" data-v="find">Cerca</button>' +
+          '<button type="button" class="gv-cut" data-v="out">Esci</button>'
+        : '<a class="gv-cut" href="/?act=Login">Accedi</a><a class="gv-cut" href="https://accounts.forumfree.it/?act=Reg">Registrati</a>') +
+      "</span>" +
+      '<span class="gv-veil-motto"></span></div>';
+    d.body.appendChild(veil);
+    veil.addEventListener("click", function (e) {
+      var t = e.target;
+      if (t.closest(".gv-veil-x")) return close();
+      var v = t.closest("[data-v]");
+      if (v) {
+        var k = v.getAttribute("data-v");
+        if (k === "who") return proxy(".olf-who-btn");
+        if (k === "find") return proxy(".wg-fn-trigger input, .wg-fn-trigger");
+        if (k === "out") return proxy(".wg-mi-out a");
+      }
+      var a = t.closest("a[href]");
+      if (a && a.getAttribute("href").indexOf("#libro") > -1) { close(); }
+    });
+  }
+  function motto() {
+    var m = q(".gv-veil-motto", veil);
+    if (m) m.textContent = d.documentElement.classList.contains("wg-light") ? "La luce trova sempre una via." : "Il buio ascolta.";
+  }
+  function open() {
+    build();
+    last = d.activeElement;
+    var r = btn.getBoundingClientRect();
+    veil.style.setProperty("--vx", Math.round(r.left + r.width / 2) + "px");
+    veil.style.setProperty("--vy", Math.round(r.top + r.height / 2) + "px");
+    motto();
+    veil.hidden = false;
+    void veil.offsetWidth;
+    veil.classList.add("on");
+    d.documentElement.classList.add("gv-veil-open");
+    btn.setAttribute("aria-expanded", "true");
+    setTimeout(function () { var f = q(".gv-veil-row a", veil); if (f) f.focus({ preventScroll: true }); }, 350);
+    d.addEventListener("keydown", key);
+  }
+  function close() {
+    if (!veil || !veil.classList.contains("on")) return;
+    veil.classList.remove("on");
+    d.documentElement.classList.remove("gv-veil-open");
+    btn.setAttribute("aria-expanded", "false");
+    d.removeEventListener("keydown", key);
+    setTimeout(function () { if (!veil.classList.contains("on")) veil.hidden = true; }, 1000);
+    if (last && last.focus) last.focus({ preventScroll: true });
+  }
+  function key(e) {
+    if (e.key === "Escape") { e.preventDefault(); close(); }
+    if (e.key === "Tab" && veil) {
+      var f = qa("a[href], button", veil), i = f.indexOf(d.activeElement);
+      if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); }
+      else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
+    }
+  }
+  function menuButton() {
+    var mw = q(".wg-topbar .menuwrap");
+    if (!mw || q(".gv-menu-btn", mw)) return;
+    var ul = q(":scope > ul.right", mw) || q(":scope > ul", mw) || mw;
+    var li = d.createElement("li");
+    li.className = "gv-menu-li";
+    li.innerHTML = '<button type="button" class="gv-menu-btn" aria-haspopup="dialog" aria-expanded="false"><span>Menu</span><svg viewBox="0 0 30 14" aria-hidden="true"><path d="M0 1h30M7 7h23M14 13h16"/></svg></button>';
+    ul.appendChild(li);
+    ["", " is-b"].forEach(function (k) { var sp = d.createElement("li"); sp.className = "gv-sp" + k; sp.setAttribute("aria-hidden", "true"); ul.appendChild(sp); });
+    var fn = q(".wg-fn-trigger", mw); if (fn && fn.closest("li")) fn.closest("li").classList.add("wg-fn-li");
+    btn = q("button", li);
+    btn.addEventListener("click", function () { veil && veil.classList.contains("on") ? close() : open(); });
+  }
+
+  /* ---------------------------------------------------------- icone ad arco e incisioni */
+  var GAME = ["av-cat-ravka", "av-cat-kerch", "av-cat-fjerda", "av-cat-il-resto-del-mondo"];
+  var ENGR = {
+    "av-cat-ravka": "Ivan Bilibin, L’uccello di fuoco (1899)",
+    "av-cat-kerch": "Gustave Doré, Londra in treno (1872)",
+    "av-cat-fjerda": "Gustave Doré, La ballata del vecchio marinaio (1876)"
+  };
+  function icons() {
+    GAME.forEach(function (c) {
+      qa("." + c + " .big_list > li.wg-card").forEach(function (li, i) {
+        if (li.classList.contains("gv-icon-card")) return;
+        li.classList.add("gv-icon-card");
+        if (i === 0 && c === "av-cat-ravka") li.classList.add("gv-wide");
+        if (li.classList.contains("has-img") && !q(".gv-engr", li)) {
+          var s = d.createElement("span"); s.className = "gv-engr"; s.setAttribute("aria-hidden", "true");
+          li.insertBefore(s, li.firstChild);
+        }
+      });
+    });
+    qa(".board .big_list > li.wg-card.has-img:not(.gv-icon-card)").forEach(function (li) {
+      if (q(".gv-engr", li)) return;
+      var s = d.createElement("span"); s.className = "gv-engr"; s.style.height = getComputedStyle(li, "::before").height; s.setAttribute("aria-hidden", "true");
+      li.insertBefore(s, li.firstChild);
+    });
+    Object.keys(ENGR).forEach(function (c) {
+      var cat = q("." + c);
+      if (!cat || cat.classList.contains("gv-engraved")) return;
+      cat.classList.add("gv-engraved");
+      var mc = q(".mback_center", cat);
+      if (mc && !q(".gv-engr-cr", mc)) { var cr = d.createElement("span"); cr.className = "gv-engr-cr"; cr.textContent = ENGR[c]; mc.appendChild(cr); }
+    });
+  }
+
+  function init() {
+    safe(menuButton);
+    safe(icons);
+  }
+  if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", init); else init();
+  W.addEventListener("load", function () { safe(init); });
+  setTimeout(function () { safe(init); }, 1500);
 })();

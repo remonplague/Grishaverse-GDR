@@ -4354,3 +4354,192 @@ html.wg-light .gv-face-p small{color:color-mix(in srgb, var(--vc) 60%, #000)}
 .gv-stats.is-mini, .gv-stats.is-mini *{text-align:left}
 .gv-ds .gv-plate{background:var(--brass)!important}
 
+
+/* =====================================================================
+   VERSIONE 2 · LA FAGLIA
+   La barra in cima diventa nebbia che scorre; i link si tagliano con un filo di luce;
+   il menu si apre a tutto schermo mentre il buio (o la luce, di giorno) si allarga.
+   Fotografie in bianco e nero, incisioni di Doré e Bilibin, sezioni di gioco come icone
+   ad arco su una parete di chiesa. (Questo strato ha l'ultima parola.)
+   ===================================================================== */
+
+/* ---------- bianco e nero ---------- */
+:root{
+ --bg-filter:grayscale(1) brightness(.2) contrast(1.25);
+ --photo:grayscale(1) contrast(1.12) brightness(.8);
+ --photo-on:grayscale(.1) contrast(1.04) brightness(.95);
+ --scene:grayscale(1) contrast(1.18) brightness(.72);
+ --scene-on:grayscale(1) contrast(1.1) brightness(.92);
+ --engrave:repeating-linear-gradient(0deg, rgba(0,0,0,.22) 0 1px, transparent 1px 3px);
+}
+html.wg-light{
+ --bg-filter:grayscale(1) brightness(1.05) contrast(.9) opacity(.5);
+ --photo:grayscale(1) contrast(1.05) brightness(.98);
+ --photo-on:grayscale(0) contrast(1) brightness(1);
+ --scene:grayscale(1) contrast(1.05) brightness(1.02);
+ --scene-on:grayscale(1) contrast(1.1) brightness(1.06);
+ --engrave:repeating-linear-gradient(0deg, rgba(40,32,20,.12) 0 1px, transparent 1px 3px);
+}
+.board .big_list>li.wg-card.has-img::before{filter:var(--scene)!important}
+.board .big_list>li.wg-card.has-img:hover::before{filter:var(--scene-on)!important}
+#f65123403.wg-card:hover::before{filter:grayscale(1) brightness(.5) contrast(1.2)!important}
+/* la grana dell'incisione sulle fotografie delle sezioni */
+.board .big_list>li.wg-card.has-img .gv-engr{position:absolute; left:0; right:0; top:0; z-index:1; pointer-events:none; background:var(--engrave); mix-blend-mode:multiply; opacity:.55}
+
+/* ---------- la barra: nebbia ---------- */
+html body .wg-topbar{background:transparent!important; box-shadow:none!important; border:0!important; height:72px!important; min-height:72px!important; padding:0 28px!important; gap:22px!important; isolation:isolate}
+html body .wg-topbar::before{content:''!important; position:absolute!important; left:0!important; right:0!important; top:0!important; bottom:-46px!important; height:auto!important; z-index:-1; pointer-events:none; opacity:1!important; clip-path:none!important; filter:none!important;
+ background-color:color-mix(in srgb, var(--page) 78%, transparent)!important;
+ background-image:radial-gradient(ellipse 34% 70% at 18% 40%, rgba(var(--ink-rgb),.11), transparent 70%), radial-gradient(ellipse 30% 80% at 64% 35%, rgba(var(--ink-rgb),.09), transparent 70%), radial-gradient(ellipse 26% 60% at 44% 62%, rgba(var(--ink-rgb),.07), transparent 70%)!important;
+ background-size:1600px 100%, 1600px 100%, 900px 100%!important; background-repeat:repeat-x!important;
+ -webkit-backdrop-filter:blur(7px); backdrop-filter:blur(7px);
+ -webkit-mask-image:linear-gradient(180deg, #000 58%, transparent); mask-image:linear-gradient(180deg, #000 58%, transparent);
+ animation:gvFogBar 90s linear infinite}
+@keyframes gvFogBar{to{background-position:-1600px 0, 1600px 0, -900px 0}}
+html body .wg-topbar::after{content:none!important; display:none!important}
+html.wg-light body .wg-topbar::before{background-color:color-mix(in srgb, var(--page) 70%, transparent)!important; background-image:radial-gradient(ellipse 34% 70% at 18% 40%, rgba(255,255,255,.75), transparent 70%), radial-gradient(ellipse 30% 80% at 64% 35%, rgba(255,255,255,.6), transparent 70%), radial-gradient(ellipse 26% 60% at 44% 62%, rgba(214,204,186,.35), transparent 70%)!important}
+@media (prefers-reduced-motion:reduce){html body .wg-topbar::before{animation:none}}
+body > .menuwrap.Ghost{height:72px!important; min-height:72px!important}
+
+/* il marchio */
+.al-brand{margin-right:10px!important}
+.al-brand-name{font:italic 400 25px/1 var(--f-display)!important; letter-spacing:0!important}
+.al-brand-name small{display:none!important}
+.gv-brand-ecl{width:20px; height:20px; margin-right:12px}
+
+/* l'ordine nella barra: marchio | (spazio) i link (spazio) | icone | cerca | tema | chi gioca | menu */
+html body .wg-topbar .menuwrap{flex:1 1 auto!important; min-width:0}
+html body .wg-topbar.wg-topbar.wg-topbar .menuwrap ul>li{margin-left:0!important; margin-right:0!important}
+html body .wg-topbar.wg-topbar.wg-topbar .menuwrap ul>li.gv-sp{order:0!important; flex:1 1 0!important; min-width:0; list-style:none}
+html body .wg-topbar.wg-topbar.wg-topbar .menuwrap ul>li.gv-sp.is-b{order:2!important}
+html body .wg-topbar.wg-topbar.wg-topbar .menuwrap ul>li.wg-nav{order:1!important}
+html body .wg-topbar.wg-topbar.wg-topbar .menuwrap ul>li.menu:not(.olf-who), html body .wg-topbar.wg-topbar.wg-topbar .menuwrap ul>li.icon, html body .wg-topbar.wg-topbar.wg-topbar .menuwrap ul>li.av-m-ff{order:3!important; margin:0!important; padding:0!important; border:0!important}
+html body .wg-topbar.wg-topbar.wg-topbar .menuwrap ul>li.wg-fn-li, html body .wg-topbar.wg-topbar.wg-topbar .menuwrap ul>li:has(>form.wg-fn-trigger){order:4!important; margin:0 0 0 10px!important}
+html body .wg-topbar.wg-topbar.wg-topbar .menuwrap ul>li.al-theme{order:5!important; margin:0!important; padding:0!important; border:0!important}
+html body .wg-topbar.wg-topbar.wg-topbar .menuwrap ul>li.olf-who{order:6!important; margin:0 0 0 6px!important; padding:0!important; align-self:center}
+html body .wg-topbar.wg-topbar.wg-topbar .menuwrap ul>li.gv-menu-li{order:7!important; margin:0 0 0 6px!important}
+html body .wg-topbar .menuwrap > ul > li.av-m-account::before{display:none!important}
+
+/* i link: solo parole, e un filo di luce che li taglia */
+.wg-topbar ul.right>li.wg-nav>a{height:72px!important; padding:0 18px!important; gap:0!important; font:400 12.5px/1 var(--f-title)!important; letter-spacing:.26em!important; text-transform:uppercase!important; color:var(--soft)!important; background:none!important; border:0!important; box-shadow:none!important}
+.wg-topbar ul.right>li.wg-nav>a .wg-ico{display:none!important}
+.wg-topbar ul.right>li.wg-nav>a .wg-nav-label{display:inline!important}
+.wg-topbar ul.right>li.wg-nav>a::after{content:''!important; position:absolute; left:50%!important; right:50%!important; width:auto!important; bottom:22px!important; height:1px; margin:0!important; background:var(--sun)!important; box-shadow:0 0 7px 1px rgba(var(--sun-rgb),.85)!important; opacity:1!important; transform:none!important; transition:left .4s cubic-bezier(.6,0,.2,1), right .4s cubic-bezier(.6,0,.2,1)!important}
+.wg-topbar ul.right>li.wg-nav>a:hover::after, .wg-topbar ul.right>li.wg-nav>a:focus-visible::after{left:12px!important; right:12px!important}
+.wg-topbar ul.right>li.wg-nav>a:hover{color:var(--text-strong)!important}
+html.wg-light .wg-topbar ul.right>li.wg-nav>a::after{background:#8a6a24!important; box-shadow:0 0 6px rgba(200,164,90,.6)!important}
+
+/* le icone di ForumFree: sottili, senza riquadri ne' separatori */
+html body .wg-topbar .menuwrap > ul > li.menu:not(.olf-who)>a, html body .wg-topbar .menuwrap > ul > li.icon>a{height:72px!important; width:38px!important; padding:0!important; background:none!important; border:0!important; box-shadow:none!important}
+html body .wg-topbar .menuwrap > ul > li.menu, html body .wg-topbar .menuwrap > ul > li.icon{border:0!important; box-shadow:none!important; background:none!important}
+.wg-topbar .menuwrap .wg-ico{border:0!important; background:none!important; box-shadow:none!important; color:var(--muted)!important}
+.wg-topbar .menuwrap li:hover .wg-ico{color:var(--text-strong)!important}
+.wg-topbar .menuwrap .wg-fn-trigger input{width:150px!important; height:34px!important; padding:0 4px!important; border:0!important; border-bottom:1px solid var(--line3)!important; border-radius:0!important; background:transparent!important; box-shadow:none!important; font:italic 15px var(--f-title)!important}
+.wg-topbar .menuwrap .wg-fn-kbd{display:none!important}
+.wg-topbar .al-theme button{border:0!important; background:none!important; box-shadow:none!important}
+.wg-topbar .olf-who-btn{border:0!important; background:none!important; box-shadow:none!important; padding:0 4px!important}
+
+/* il pulsante del menu */
+.wg-topbar .menuwrap li.gv-menu-li{display:flex!important; align-items:center; list-style:none}
+.gv-menu-btn{display:inline-flex; align-items:center; gap:12px; min-height:44px; padding:0 4px 0 10px; border:0; background:none; cursor:pointer; font:400 11px/1 var(--f-mono)!important; letter-spacing:.26em; text-transform:uppercase; color:var(--soft)}
+.gv-menu-btn svg{width:30px; height:14px; fill:none; stroke:currentColor; stroke-width:1.2; transition:transform .35s}
+.gv-menu-btn:hover{color:var(--text-strong)}
+.gv-menu-btn:hover svg{transform:translateX(3px)}
+
+@media screen and (max-width:1180px){
+ .wg-topbar ul.right>li.wg-nav{display:none!important}
+}
+@media screen and (max-width:760px){
+ html body .wg-topbar{padding:0 12px!important; gap:6px!important}
+ .gv-menu-btn span{display:none}
+ .al-brand-name{font-size:21px!important}
+}
+
+/* ---------- il velo: il menu a tutto schermo ---------- */
+.gv-veil{text-align:left; position:fixed; inset:0; z-index:2147482000; display:flex; flex-direction:column; padding:0 clamp(18px,4vw,56px) 28px; color:#ece6d6; background:#040405; overflow-y:auto;
+ clip-path:circle(0 at var(--vx,95%) var(--vy,36px)); visibility:hidden; transition:clip-path .95s cubic-bezier(.7,0,.2,1), visibility 0s .95s}
+.gv-veil.on{clip-path:circle(150vmax at var(--vx,95%) var(--vy,36px)); visibility:visible; transition:clip-path .95s cubic-bezier(.7,0,.2,1), visibility 0s}
+html.wg-light .gv-veil{background:#fbf8f0; color:#1c1a17}
+html.gv-veil-open{overflow:hidden}
+.gv-veil::before{content:''; position:fixed; inset:0; pointer-events:none; background:var(--grain); opacity:.8}
+.gv-veil a{color:inherit; text-decoration:none}
+.gv-veil-top{position:relative; width:100%; display:flex; align-items:center; justify-content:space-between; min-height:72px}
+.gv-veil-brand{font:italic 400 25px/1 var(--f-display)}
+.gv-veil-x{display:inline-flex; align-items:center; gap:12px; min-height:44px; border:0; background:none; cursor:pointer; color:inherit; font:400 11px/1 var(--f-mono); letter-spacing:.26em; text-transform:uppercase}
+.gv-veil-x svg{width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.2}
+.gv-veil-grid{position:relative; flex:1; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:clamp(30px,6vw,90px); align-content:center; width:100%; max-width:1180px; margin:20px auto}
+.gv-veil .gv-veil-row{width:100%; margin:0; justify-content:flex-start; text-align:left; display:flex; align-items:baseline; gap:22px; padding:9px 0; border-bottom:1px solid rgba(201,166,91,.22); opacity:0; transform:translateY(14px); transition:opacity .5s, transform .5s}
+.gv-veil.on .gv-veil-row{opacity:1; transform:none}
+.gv-veil-row i{flex:0 0 40px; font:normal 400 12px var(--f-mono); letter-spacing:.2em; color:#d4b26a}
+html.wg-light .gv-veil-row i{color:#765a1c}
+.gv-veil-row a{position:relative; white-space:nowrap; font:italic 400 clamp(30px,3.6vw,50px)/1.12 var(--f-display)}
+.gv-veil-row small{margin-left:auto; font:italic 16px var(--f-title); color:#a39e91; text-align:right}
+html.wg-light .gv-veil-row small{color:#5b5447}
+.gv-cut{position:relative}
+.gv-cut::after{content:''; position:absolute; left:50%; right:50%; bottom:-6px; height:1px; background:#f6e3a8; box-shadow:0 0 8px 1px rgba(246,227,168,.85); transition:left .4s cubic-bezier(.6,0,.2,1), right .4s cubic-bezier(.6,0,.2,1)}
+html.wg-light .gv-cut::after{background:#8a6a24; box-shadow:0 0 6px rgba(200,164,90,.6)}
+.gv-cut:hover::after, .gv-cut:focus-visible::after{left:-6px; right:-6px}
+.gv-veil-foot{position:relative; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px 28px; width:100%; max-width:1180px; margin:0 auto; padding-top:18px; border-top:1px solid rgba(201,166,91,.22); font:400 11px/1.4 var(--f-mono); letter-spacing:.2em; text-transform:uppercase; color:#a39e91}
+html.wg-light .gv-veil-foot{color:#5b5447}
+.gv-veil-who b{font:italic 400 17px var(--f-display); letter-spacing:0; text-transform:none; color:#ece6d6}
+html.wg-light .gv-veil-who b{color:#1c1a17}
+.gv-veil-links{display:flex; flex-wrap:wrap; gap:8px 24px}
+.gv-veil-links a, .gv-veil-links button{border:0; background:none; padding:6px 0; cursor:pointer; color:inherit; font:inherit; letter-spacing:inherit; text-transform:inherit}
+.gv-veil-motto{font:italic 400 16px var(--f-title); letter-spacing:0; text-transform:none}
+@media (max-width:820px){
+ .gv-veil-grid{grid-template-columns:1fr; align-content:start}
+ .gv-veil-row small{display:none}
+}
+@media (prefers-reduced-motion:reduce){.gv-veil, .gv-veil.on{transition:none} .gv-veil-row{transition:none}}
+
+/* ---------- le sezioni di gioco: icone ad arco ---------- */
+.av-cat-ravka .big_list, .av-cat-kerch .big_list, .av-cat-fjerda .big_list, .av-cat-il-resto-del-mondo .big_list{counter-reset:gvicon}
+.board .big_list>li.wg-card.gv-icon-card{counter-increment:gvicon!important}
+.gv-icon-card{-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 120' preserveAspectRatio='none'%3E%3Cpath d='M0 120V74C0 46 36 36 66 22C82 15 93 8 100 0C107 8 118 15 134 22C164 36 200 46 200 74V120Z'/%3E%3C/svg%3E") top center / 100% 110px no-repeat, linear-gradient(#000,#000) 0 109px / 100% calc(100% - 109px) no-repeat!important;
+ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 120' preserveAspectRatio='none'%3E%3Cpath d='M0 120V74C0 46 36 36 66 22C82 15 93 8 100 0C107 8 118 15 134 22C164 36 200 46 200 74V120Z'/%3E%3C/svg%3E") top center / 100% 110px no-repeat, linear-gradient(#000,#000) 0 109px / 100% calc(100% - 109px) no-repeat!important}
+.board .big_list>li.wg-card.gv-icon-card::after{border:0!important; border-image:none!important;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 120' preserveAspectRatio='none'%3E%3Cpath d='M.6 120V74C.6 46.4 36.3 36.5 66.3 22.5C82.3 15.4 93 8.4 100 1C107 8.4 117.7 15.4 133.7 22.5C163.7 36.5 199.4 46.4 199.4 74V120' fill='none' stroke='%23c8a45a' stroke-opacity='.7' stroke-width='1.2' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") top center / 100% 110px no-repeat,
+  linear-gradient(rgba(200,164,90,.7),rgba(200,164,90,.7)) left 109px / 1px calc(100% - 109px) no-repeat,
+  linear-gradient(rgba(200,164,90,.7),rgba(200,164,90,.7)) right 109px / 1px calc(100% - 109px) no-repeat,
+  linear-gradient(rgba(200,164,90,.7),rgba(200,164,90,.7)) left bottom / 100% 1px no-repeat!important}
+.board .big_list>li.wg-card.gv-icon-card::before{height:230px!important}
+.board .big_list>li.wg-card.gv-icon-card .gv-engr{height:230px}
+.board .big_list>li.wg-card.gv-icon-card .wg-card-title{text-align:center!important; padding-top:18px!important}
+.board .big_list>li.wg-card.gv-icon-card .wg-card-title::before{content:counter(gvicon, upper-roman)!important; display:block!important; position:static!important; width:auto!important; height:auto!important; margin:0 0 8px!important; background:none!important; box-shadow:none!important; font:400 12px/1 var(--f-mono)!important; letter-spacing:.32em!important; color:var(--gold-text)!important}
+.board .big_list>li.wg-card.gv-icon-card .wg-card-desc{text-align:center!important}
+.board .big_list>li.wg-card.gv-icon-card .wg-last-empty, .board .big_list>li.wg-card.gv-icon-card .wg-card-bar, .board .big_list>li.wg-card.gv-icon-card .wg-chips{justify-content:center!important; text-align:center!important}
+.av-cat-ravka .big_list>li.wg-card.gv-icon-card:first-child::before{height:300px!important}
+.av-cat-ravka .big_list>li.wg-card.gv-icon-card:first-child .gv-engr{height:300px}
+.av-cat-ravka .big_list>li.gv-icon-card:first-child{-webkit-mask-size:100% 150px, 100% calc(100% - 149px)!important; mask-size:100% 150px, 100% calc(100% - 149px)!important; -webkit-mask-position:top center, 0 149px!important; mask-position:top center, 0 149px!important}
+.board .big_list>li.wg-card.gv-icon-card:first-child.gv-wide::after{background-size:100% 150px, 1px calc(100% - 149px), 1px calc(100% - 149px), 100% 1px!important; background-position:top center, left 149px, right 149px, left bottom!important}
+.gv-icon-card .gv-fog{height:230px}
+
+/* le intestazioni delle regioni: incisioni */
+.gv-engraved > .mback, .gv-engraved table.mback{position:relative}
+.gv-engraved .mback_center{position:relative; height:220px!important; padding-top:120px!important; background-color:#777!important;
+ background-image:linear-gradient(180deg, color-mix(in srgb, var(--page) 66%, transparent), color-mix(in srgb, var(--page) 88%, transparent) 70%, var(--page)), var(--engr)!important;
+ background-size:cover, cover!important; background-position:center, center 30%!important; background-repeat:no-repeat!important; background-blend-mode:normal, luminosity!important}
+.gv-engraved .mback_center .gv-engr-cr{position:absolute; right:14px; bottom:8px; font:italic 12px var(--f-title); color:var(--faint); pointer-events:none}
+.av-cat-ravka{--engr:url("https://upload.wikimedia.org/wikipedia/commons/8/8a/Firebird.jpg")}
+.av-cat-kerch{--engr:url("https://upload.wikimedia.org/wikipedia/commons/5/59/Gustave_dore_-_a_travers_londres_en_chemin_de_fer_03.jpg")}
+.av-cat-fjerda{--engr:url("https://upload.wikimedia.org/wikipedia/commons/b/bb/Dore-I_had_done_a_hellish_thing.jpg")}
+
+/* ---------- homepage: l'atto in corso ---------- */
+.gv-act{position:relative; display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,1fr); min-height:360px; margin:0 0 34px; overflow:hidden; border:1px solid var(--line3); background:var(--panel)}
+.gv-act-img{position:relative; min-height:300px; background:#777 url("https://upload.wikimedia.org/wikipedia/commons/a/a9/Inferno_Canto_3_Charon_strikes_lines_107-108.jpg") center 45% / cover no-repeat; background-blend-mode:luminosity; filter:contrast(1.1) brightness(.85)}
+html.wg-light .gv-act-img{filter:contrast(1.05) brightness(1)}
+.gv-act-img::after{content:''; position:absolute; inset:0; background:linear-gradient(90deg, transparent 55%, var(--panel)), var(--engrave); mix-blend-mode:normal}
+.gv-act-t{position:relative; display:flex; flex-direction:column; justify-content:center; gap:14px; padding:38px 42px}
+.gv-act-t h2{margin:0!important; font:400 clamp(38px,4.4vw,58px)/1 var(--f-display)!important; color:var(--text-strong)!important}
+.gv-act-t h2 em{font-style:italic; color:var(--gold-text)}
+.gv-act-l{margin:0!important; font:400 18px/1.6 var(--f-text); color:var(--soft)}
+.gv-act-meta{display:flex; flex-wrap:wrap; align-items:center; gap:10px 22px; font:400 11px/1.4 var(--f-mono); letter-spacing:.18em; text-transform:uppercase; color:var(--muted)}
+.gv-clock{display:inline-flex; align-items:center; gap:10px}
+.gv-clock svg{width:34px; height:34px}
+.gv-clock .seg{fill:transparent; stroke:var(--gold); stroke-width:1}
+.gv-clock .seg.on{fill:var(--gold)}
+.gv-act-cta{display:flex; flex-wrap:wrap; gap:10px; margin-top:6px}
+.gv-act-cr{position:absolute; left:12px; bottom:8px; z-index:2; font:italic 12px var(--f-title); color:rgba(246,239,225,.65)}
+@media (max-width:860px){.gv-act{grid-template-columns:1fr} .gv-act-img::after{background:linear-gradient(180deg, transparent 50%, var(--panel)), var(--engrave)} .gv-act-t{padding:26px 22px}}
+.gv-faces{display:none!important}
+

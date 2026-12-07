@@ -17,12 +17,35 @@ identita' grafica, homepage, scheda e statistiche sono nuove.
 | `gv-boot.js` | Avvio: dati salvati, tema Sole/Ombra, ingresso riservato (la Faglia che si apre davanti alla luce) | Riquadro "in cima", per primo |
 | `gv.css` | Tutta la grafica del forum (Ombra e Sole), homepage compresa | Riquadro "in cima" |
 | `gv.js` | Tutti gli script | Riquadro "in cima" |
+| `libro/` | Il Libro della Piccola Scienza: il manuale completo (`libro.html`), il lettore (`libro.js`, `libro.css`) e il caricatore (`apri.js`) | Si apre da solo con `#libro` o `#libro/ancora` su qualunque pagina |
 | `forumfree/` | Il codice da incollare nei riquadri di ForumFree e in "Colori e stili" | — |
+| `versioni/v1-oro/` | La prima grafica, salvata per poterci tornare (istruzioni in `LEGGIMI.md`) | — |
 
 `forumfree/colori-e-stili.css` e' una base di emergenza: vale solo se i file di GitHub non arrivano e
 nelle pagine di errore, dove ForumFree non carica i riquadri HTML.
 
-## L'identita'
+## Versione 2 · La Faglia (attuale)
+
+- La barra in cima e' **nebbia che scorre**; i link si tagliano con un filo di luce; **Menu** apre un velo a tutto
+  schermo che si allarga dal pulsante (buio con l'Ombra, luce con il Sole), con i link grandi e "Gioca come".
+- Fotografie in **bianco e nero** con la grana dell'incisione; i ritratti prendono colore quando li guardi.
+- Le sezioni di Ravka, Kerch, Fjerda e del resto del mondo sono **icone ad arco** con il numero romano.
+- Le intestazioni delle regioni hanno **incisioni di pubblico dominio**: Ivan Bilibin (*L'uccello di fuoco*, 1899) e
+  Gustave Dore' (*Londra*, 1872; *La ballata del vecchio marinaio*, 1876; *Inferno*, 1861), da Wikimedia Commons.
+- In homepage, **l'atto in corso** della trama con il suo orologio; niente piu' striscia dei nuovi volti.
+- Codice: `parts/css-7-faglia.css` e `parts/k-faglia.js` (in fondo a `gv.css` e `gv.js`).
+
+## Il Libro della Piccola Scienza
+
+Il manuale completo in italiano: regolamento, mondo all'inizio della trilogia, Piccola Scienza, creazione del
+personaggio, tutte le regole di Blades in the Dark e One More Notch, colpi e tempo libero, compagnie (sei tipi piu'
+la Squadra della Seconda Armata), diciassette classi con tutte le abilita', fazioni, glossario e crediti. Un capitolo
+per pagina (frecce, tasti, scorrimento col dito), indice, link interni che scivolano e fanno brillare il paragrafo,
+glossario al passaggio del mouse, ricerca, prova dei dadi, classi filtrabili e un costruttore di schede.
+Si linka con `#libro/` seguito dall'ancora (per esempio `#libro/stress`, `#libro/cl-spaccacuori`).
+Il testo si genera da Markdown: sorgenti e istruzioni in `libro/sorgenti/`.
+
+## L'identita' (versione 1)
 
 - **Ombra** (predefinito): nero caldo d'inchiostro, foglia d'oro e avorio, con una cornice sottile attorno allo
   schermo e polvere di stelle. **Sole** (giorno): avorio, inchiostro e oro brunito. Il pulsante con l'eclissi,
