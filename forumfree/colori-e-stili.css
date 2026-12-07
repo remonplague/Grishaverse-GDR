@@ -1,0 +1,137 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital@0;1&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Crimson+Pro:ital,wght@0,400;0,500;1,400&family=Cutive+Mono&display=swap');
+/* Nota: ForumFree rinomina alcune classi (quelle con l'iniziale maiuscola) in Colori e stili, quindi qui si usano selettori senza quelle classi. */
+/* Grishaverse GDR: la grafica completa arriva da GitHub (gv.css). Questa e' la base di emergenza: vale solo quando quei file non arrivano (html senza .gv-skin) e nelle pagine di errore, dove ForumFree non carica i riquadri HTML. */
+:root {--page: #0F0E10; --frame: #121113; --panel: #161517; --panel2: #1B191C; --panel3: #211F23; --tile: #29262B; --head: #0F0E10; --line: #231F24; --line2: #2D292E; --line3: #5A4D32; --text: #E3DCCF; --text-strong: #F6EFE1; --soft: #CDC4B4; --muted: #A2998A; --dim: #8A8275; --faint: #6E675D; --gold: #C8A45A; --gold-text: #D9B977; --red: #48424A; --radius: 4px; --f-display:'Playfair Display',Georgia,serif; --f-text:'Crimson Pro', 'Segoe UI', Arial, sans-serif; --f-quote:'Playfair Display',Georgia,serif}
+html body {font: 14px/1.6 var(--f-text); color:var(--text); background:var(--page); background-image:none}
+
+/* ---------- base di emergenza ---------- */
+html:not(.gv-skin) body{font:400 14px/1.6 'Crimson Pro','Segoe UI',Arial,'Segoe UI',Arial,sans-serif; color:#E3DCCF; background:#0F0E10 radial-gradient(ellipse 70% 360px at 50% 0, rgba(200,164,90,.13), transparent 70%) no-repeat}
+html:not(.gv-skin) ::selection{background:rgba(200,164,90,.3)}
+html:not(.gv-skin) body>div:has(>.menuwrap){display:flex!important; align-items:center; height:56px; padding:0!important; background:#0F0E10!important; border-bottom:1px solid #2D292E; box-shadow:0 1px 0 rgba(200,164,90,.55), 0 8px 22px rgba(0,0,0,.35)}
+html:not(.gv-skin) body>div:has(>.menuwrap)::before{content:'Grishaverse'; flex:0 0 auto; margin:0 0 0 22px; font:400 17px/1 'Playfair Display',Georgia,serif; letter-spacing:.02em; text-transform:none; color:#F6EFE1}
+html:not(.gv-skin) .menuwrap{background:none!important; border:0!important; box-shadow:none!important}
+html:not(.gv-skin) body>div:has(>.menuwrap)>.menuwrap{flex:1 1 auto; display:flex!important; align-items:center; justify-content:flex-end; gap:6px; height:56px; padding:0 18px!important}
+html:not(.gv-skin) body>.menuwrap{height:56px!important; padding:0!important; overflow:hidden}
+html:not(.gv-skin) body>div:has(>.menuwrap)>.menuwrap>ul{display:flex!important; align-items:center; gap:6px; float:none!important; margin:0!important; padding:0!important}
+html:not(.gv-skin) body>div:has(>.menuwrap)>.menuwrap>ul.right{order:1}
+html:not(.gv-skin) body>div:has(>.menuwrap)>.menuwrap>ul.left{order:2; margin-left:8px!important; padding-left:12px!important; border-left:1px solid #2D292E}
+html:not(.gv-skin) .menuwrap>ul>li{position:relative; float:none!important; margin:0!important; list-style:none}
+html:not(.gv-skin) .menuwrap>ul>li.menu>a{position:relative; display:grid!important; place-items:center; width:34px; height:34px; padding:0!important; border:1px solid #2D292E; border-radius:5px; background:#1B191C center/16px no-repeat; font-size:0!important; color:transparent!important; transition:border-color .2s, background-color .2s}
+html:not(.gv-skin) .menuwrap>ul.left>li>a .nick{display:none!important}
+html:not(.gv-skin) .menuwrap>ul>li.menu>a:hover{border-color:#C8A45A; background-color:#29262B}
+html:not(.gv-skin) .menuwrap>ul.left>li:first-child>a{overflow:hidden; border-color:#C8A45A; border-radius:50%}
+html:not(.gv-skin) .menuwrap>ul.left>li:first-child>a img{display:block; width:34px; height:34px; object-fit:cover}
+html:not(.gv-skin) .menuwrap>ul>li.menu>a em{position:absolute; top:-5px; right:-6px; padding:2px 5px; border-radius:8px; background:#C8A45A; font:600 9px/1 'Crimson Pro','Segoe UI',Arial,sans-serif!important; font-style:normal; color:#121113!important}
+html:not(.gv-skin) .menuwrap>ul>li.menu>a::before{font:400 17px/1 'Playfair Display',Georgia,serif; color:#CDC4B4; transition:color .2s}
+html:not(.gv-skin) .menuwrap>ul>li.menu>a:hover::before{color:#F6EFE1}
+html:not(.gv-skin) .menuwrap>ul.right>li.menu>a>span{display:none!important}
+html:not(.gv-skin) .menuwrap>ul.left>li:nth-child(2)>a::before{content:'\2726'}
+html:not(.gv-skin) .menuwrap>ul.left>li:nth-child(3)>a::before{content:'\2726'}
+html:not(.gv-skin) .menuwrap>ul.left>li:nth-child(4)>a::before{content:'\2726'}
+html:not(.gv-skin) .menuwrap>ul.left>li:nth-child(5)>a::before{content:'\2726'}
+html:not(.gv-skin) .menuwrap>ul.left>li:nth-child(6)>a::before{content:'\2726'}
+html:not(.gv-skin) .menuwrap>ul.right>li.menu:has(+li.rss)>a::before{content:'\2726'}
+html:not(.gv-skin) .menuwrap>ul.right>li.rss>a::before{content:'\2726'}
+html:not(.gv-skin) .menuwrap>ul.right>li.rss+li.menu>a::before{content:'\2726'}
+html:not(.gv-skin) .menuwrap>ul.right>li:not(.menu)>a{position:relative; display:grid!important; place-items:center; width:34px; height:34px; padding:0!important; border:1px solid #2D292E; border-radius:5px; background:#1B191C; font-size:0!important; color:transparent!important; text-decoration:none!important}
+html:not(.gv-skin) .menuwrap>ul.right>li:not(.menu)>a::before{content:'+'; font:300 21px/1 'Crimson Pro','Segoe UI',Arial,sans-serif; color:#CDC4B4}
+html:not(.gv-skin) .menuwrap>ul.right>li:not(.menu)>a:hover{border-color:#C8A45A}
+html:not(.gv-skin) .menuwrap>ul.right>li:empty{display:none}
+html:not(.gv-skin) .menuwrap>ul.right>li.help>a::before{content:'\2726'}
+html:not(.gv-skin) .menuwrap li ul{background:#161517!important; border:1px solid #5A4D32!important; box-shadow:0 16px 34px rgba(0,0,0,.55)!important}
+html:not(.gv-skin) .menuwrap li ul a, html:not(.gv-skin) .menuwrap li ul a span{display:block; padding:7px 12px!important; font:400 13px/1.3 'Crimson Pro','Segoe UI',Arial,'Segoe UI',sans-serif!important; letter-spacing:.02em!important; text-transform:none!important; color:#E3DCCF!important; text-decoration:none!important}
+html:not(.gv-skin) .menuwrap li ul a:hover{background:rgba(200,164,90,.12)!important; color:#F6EFE1!important}
+html:not(.gv-skin) .menuwrap input{width:150px; padding:7px 14px; background:#121113!important; border:1px solid #2D292E!important; border-radius:18px; color:#E3DCCF!important; font:13px 'Crimson Pro','Segoe UI',Arial,sans-serif}
+html:not(.gv-skin) .container{max-width:1180px; background:#121113; border-left:1px solid #231F24; border-right:1px solid #231F24}
+html:not(.gv-skin) .container a{color:#D9B977}
+html:not(.gv-skin) .container a:hover{color:#F6EFE1}
+html:not(.gv-skin) .container>.header{margin:0 0 16px; padding:40px 20px 36px; text-align:center; background:linear-gradient(180deg, #1B191C, #0F0E10) !important; border-bottom:1px solid #2D292E}
+html:not(.gv-skin) .container>h1.header{padding:58px 20px 50px}
+html:not(.gv-skin) .container>.header::before{content:'Ravka \00B7\20 Kerch \00B7\20 Fjerda \00B7\20 il mondo'; display:block; margin:0 0 14px; font:500 10px/1 'Crimson Pro','Segoe UI',Arial,sans-serif; letter-spacing:.34em; text-transform:uppercase; color:#D9B977}
+html:not(.gv-skin) .container>.header::after{content:''; display:block; width:120px; height:1px; margin:18px auto 0; background:linear-gradient(90deg, transparent, #C8A45A, transparent)}
+html:not(.gv-skin) .container>.header a, html:not(.gv-skin) .container>.header span{background:none!important; font:400 40px/1.1 'Playfair Display',Georgia,serif!important; letter-spacing:.12em; text-transform:uppercase; color:#F6EFE1!important; text-decoration:none!important}
+html:not(.gv-skin) .container>h1.header a, html:not(.gv-skin) .container>h1.header span{font-size:46px!important}
+html:not(.gv-skin) .container a{text-decoration:none}
+html:not(.gv-skin) ul.nav{margin:0 14px 12px; font:500 10px/1.6 'Crimson Pro','Segoe UI',Arial,sans-serif; letter-spacing:.16em; text-transform:uppercase; color:#8A8275}
+html:not(.gv-skin) ul.nav img, html:not(.gv-skin) .navsub a img{display:none}
+html:not(.gv-skin) ul.nav a{margin-right:16px}
+html:not(.gv-skin) .navsub .buttons a{display:inline-block; margin:0 0 0 6px; padding:10px 16px; background:#C8A45A; color:#121113!important; font:600 10px/1 'Crimson Pro','Segoe UI',Arial,sans-serif; letter-spacing:.16em; text-transform:uppercase; clip-path:polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px)}
+html:not(.gv-skin) .skin_tbl{margin:0 14px 20px; background:#161517; border:1px solid #2D292E}
+html:not(.gv-skin) table.mback{width:100%; border:0; border-collapse:collapse; background:linear-gradient(90deg, rgba(200,164,90,.18), transparent 60%), #1B191C !important}
+html:not(.gv-skin) .mback_left, html:not(.gv-skin) .mback_right{background:none!important; width:0}
+html:not(.gv-skin) .mback_center{padding:15px 18px!important; background:none!important; border-bottom:1px solid #2D292E}
+html:not(.gv-skin) .mtitle, html:not(.gv-skin) .mtitle a, html:not(.gv-skin) .mback_center h1{margin:0; font:400 21px/1.2 'Playfair Display',Georgia,serif!important; letter-spacing:.05em; color:#F6EFE1!important; text-transform:none!important; text-decoration:none!important}
+html:not(.gv-skin) .mainbg{background:none!important}
+html:not(.gv-skin) .mback_center{text-align:center}
+html:not(.gv-skin) .board .mback_center{padding:20px 18px 18px!important}
+html:not(.gv-skin) .board .mtitle, html:not(.gv-skin) .board .mtitle a{letter-spacing:.16em!important; text-transform:uppercase!important}
+html:not(.gv-skin) .board .mtitle::after{content:''; display:block; width:60px; height:1px; margin:10px auto 0; background:linear-gradient(90deg, transparent, #C8A45A, transparent)}
+html:not(.gv-skin) .big_list .aa img{display:none}
+html:not(.gv-skin) .big_list .aa::before{content:''; display:block; width:11px; height:11px; margin:8px auto 0; border:1px solid #C8A45A; transform:rotate(45deg)}
+html:not(.gv-skin) .big_list .web a{text-decoration:none!important}
+html:not(.gv-skin) .big_list .web a:hover{color:#D9B977!important}
+html:not(.gv-skin) .big_list .yy em{font-style:normal; color:#F6EFE1}
+html:not(.gv-skin) .big_list>li{background:none!important; border-color:#231F24!important}
+html:not(.gv-skin) .big_list>li:hover{background:#1B191C!important}
+html:not(.gv-skin) .big_list .web a{font:400 18px/1.25 'Playfair Display',Georgia,serif; color:#F6EFE1!important}
+html:not(.gv-skin) .big_list .desc{font:400 15px/1.5 'Playfair Display',Georgia,serif; color:#A2998A}
+html:not(.gv-skin) .big_list .zz, html:not(.gv-skin) .big_list .zz a, html:not(.gv-skin) .big_list .stats{font-size:11px; color:#8A8275}
+html:not(.gv-skin) li.post{margin:0 0 14px; background:#161517!important; border:1px solid #2D292E}
+html:not(.gv-skin) li.post td.left{background:#121113!important; border-right:1px solid #231F24; color:#A2998A}
+html:not(.gv-skin) li.post .nick a{font:400 18px/1.2 'Playfair Display',Georgia,serif; color:#F6EFE1!important}
+html:not(.gv-skin) li.post td.right, html:not(.gv-skin) li.post table.color td{background:none!important; font:400 17px/1.75 'Playfair Display',Georgia,serif; color:#E3DCCF}
+html:not(.gv-skin) .title, html:not(.gv-skin) .darkbar, html:not(.gv-skin) .navsub{background:#1B191C!important; border-color:#2D292E!important; color:#A2998A}
+html:not(.gv-skin) .quote, html:not(.gv-skin) .code{background:#1B191C!important; border:0!important; border-left:2px solid #C8A45A!important; color:#CDC4B4}
+html:not(.gv-skin) .quote_top, html:not(.gv-skin) .code_top{font:500 10px/1.4 'Crimson Pro','Segoe UI',Arial,sans-serif; letter-spacing:.16em; text-transform:uppercase; color:#A2998A}
+html:not(.gv-skin) .container input[type=text], html:not(.gv-skin) .container input[type=password], html:not(.gv-skin) .container textarea, html:not(.gv-skin) .container select{background:#121113; border:1px solid #2D292E; color:#E3DCCF; font-family:'Crimson Pro','Segoe UI',Arial,sans-serif}
+html:not(.gv-skin) .container input.forminput, html:not(.gv-skin) .container input[type=submit], html:not(.gv-skin) .container input[type=button], html:not(.gv-skin) .container button{padding:10px 20px; border:0; border-radius:0; background:#C8A45A; color:#121113; font:600 10px/1 'Crimson Pro','Segoe UI',Arial,sans-serif; letter-spacing:.18em; text-transform:uppercase; cursor:pointer; clip-path:polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px)}
+html:not(.gv-skin) .container input.forminput:hover, html:not(.gv-skin) .container input[type=submit]:hover{filter:brightness(1.12)}
+
+/* ---------- pagine di errore (ForumFree qui non carica i riquadri HTML: vale solo questo foglio) ---------- */
+html:not(.gv-skin) body.error .container{position:relative; margin-top:57px!important; min-height:calc(100vh - 57px); padding-bottom:150px; box-sizing:border-box; background:#121113 radial-gradient(ellipse 60% 420px at 50% 210px, rgba(200,164,90,.16), transparent 70%) no-repeat}
+html:not(.gv-skin) body.error .container::after{content:''; position:absolute; left:0; right:0; bottom:0; height:120px; pointer-events:none; opacity:.9; height:200px; background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 -40 1200 300%22 preserveAspectRatio=%22xMidYMax slice%22%3E%3Cpath fill=%22%23060C09%22 d=%22M730 156 V104 L790.0 89.3 L850 104 V156 Z M690 156 V64 H710 V156 Z M688 64 L700.0 30.0 L712 64 Z M700.0 30.0 V23.0 H700.8 V30.0 Z M712 156 V88 H728 V156 Z M712.0 88 V83 H720.0 V88 Z M840 156 V38 H866 V156 Z M838 38 L853.0 -6.2 L868 38 Z M853.0 -6.2 V-13.2 H853.8 V-6.2 Z M870 156 V80 H884 V156 Z M870.0 80 V75 H877.0 V80 Z M888 156 V54 H910 V156 Z M886 54 L899.0 1.2 L912 54 Z M899.0 1.2 V-5.8 H899.8 V1.2 Z M916 156 V98 H956 V156 Z M916.0 98 V93 H924.0 V98 Z M932.0 98 V93 H940.0 V98 Z M948.0 98 V93 H956.0 V98 Z M960 156 V22 H972 V156 Z M958 22 L966.0 -6.8 L974 22 Z M966.0 -6.8 V-13.8 H966.8 V-6.8 Z M976 156 V76 H1006 V156 Z M974 76 L991.0 25.0 L1008 76 Z M991.0 25.0 V18.0 H991.8 V25.0 Z M1010 156 V92 H1028 V156 Z M1010.0 92 V87 H1019.0 V92 Z M1030 156 V116 L1065.0 105.1 L1100 116 V156 Z M1104 156 V66 H1120 V156 Z M1102 66 L1112.0 27.6 L1122 66 Z M1112.0 27.6 V20.6 H1112.8 V27.6 Z M656 156 V100 H686 V156 Z M656.0 100 V95 H663.5 V100 Z M671.0 100 V95 H678.5 V100 Z M640 156 V84 H654 V156 Z M638 84 L647.0 50.4 L656 84 Z M647.0 50.4 V43.4 H647.8 V50.4 Z M1120 142 H1210 V146 H1120 Z%22/%3E%3Cpath fill=%22%2308100D%22 d=%22M0 260 L0 222 C160 214 320 204 480 190 C560 180 640 152 740 148 C840 144 960 148 1040 166 C1110 182 1160 196 1200 200 L1200 260 Z%22/%3E%3C/svg%3E") center bottom / 100% 200px no-repeat}
+html:not(.gv-skin) body.error .container>.header{padding:26px 20px 18px!important; margin:0; background:none!important; border:0}
+html:not(.gv-skin) body.error .container>.header a, html:not(.gv-skin) body.error .container>.header span{font-size:26px!important}
+html:not(.gv-skin) body.error .container>.header::before{margin-bottom:10px}
+html:not(.gv-skin) body.error .container>.header::after{margin-top:12px}
+html:not(.gv-skin) body.error .msg{position:relative; z-index:1; max-width:700px; margin:6px auto 0; padding:0 16px; text-align:center}
+html:not(.gv-skin) body.error .msg::before{content:'\2726'; position:relative; z-index:2; display:grid; place-items:center; width:118px; height:118px; margin:34px auto 44px; border-radius:50%; background:radial-gradient(circle at 50% 38%, #E2C27A 0, #C8A45A 42%, #C8A45A 78%, #2D292E 100%); box-shadow:0 0 0 12px #121113, 0 0 0 13px rgba(200,164,90,.6), 0 0 0 26px #121113, 0 0 0 27px rgba(200,164,90,.32), 0 0 0 40px #121113, 0 0 0 41px rgba(200,164,90,.14), 0 24px 70px rgba(200,164,90,.3); font:400 58px/1 'Playfair Display',Georgia,serif; color:#121113; text-shadow:0 2px 0 rgba(0,0,0,.25)}
+html:not(.gv-skin) body.error .msg .skin_tbl{position:relative; margin:0; overflow:hidden; background:linear-gradient(180deg, #1B191C, #161517); border:1px solid #5A4D32; box-shadow:0 30px 70px rgba(0,0,0,.45); clip-path:polygon(14px 0, calc(100% - 14px) 0, 100% 14px, 100% calc(100% - 14px), calc(100% - 14px) 100%, 14px 100%, 0 calc(100% - 14px), 0 14px)}
+html:not(.gv-skin) body.error .msg .skin_tbl::before{content:''; display:block; height:4px; background:linear-gradient(90deg, transparent, #C8A45A 14%, #C8A45A 86%, transparent)}
+html:not(.gv-skin) body.error .msg .skin_tbl::after{content:'\2726'; position:absolute; right:-22px; bottom:-70px; font:400 210px/1 'Playfair Display',Georgia,serif; color:rgba(255,255,255,.03); pointer-events:none}
+html:not(.gv-skin) body.error .msg table.mback{background:none!important}
+html:not(.gv-skin) body.error .msg .mback_center{padding:26px 28px 6px!important; border:0; text-align:center}
+html:not(.gv-skin) body.error .msg .mback_center::before{content:none}
+html:not(.gv-skin) body.error .msg .mtitle{font-size:0!important; line-height:0!important}
+html:not(.gv-skin) body.error .msg .mtitle::before{content:'Nella Faglia'; display:block; margin:0 0 12px; font:500 10px/1 'Crimson Pro','Segoe UI',Arial,sans-serif; letter-spacing:.34em; text-transform:uppercase; color:#D9B977}
+html:not(.gv-skin) body.error .msg .mtitle::after{content:'Pagina inghiottita dal buio'; display:block; font:400 34px/1.15 'Playfair Display',Georgia,serif; letter-spacing:.04em; color:#F6EFE1}
+html:not(.gv-skin) body.error .msg .mainbg{position:relative; z-index:1; padding:0 34px 4px}
+html:not(.gv-skin) body.error .msg ul.list{margin:0; padding:0; list-style:none}
+html:not(.gv-skin) body.error .msg ul.list>li{padding:0; background:none!important; border:0!important; text-align:center; color:#CDC4B4}
+html:not(.gv-skin) body.error .msg ul.list>li>br, html:not(.gv-skin) body.error .msg ul.list .alert br{display:none}
+html:not(.gv-skin) body.error .msg ul.list .alert{margin:0; padding:0; background:none!important; border:0!important; font-size:0!important}
+html:not(.gv-skin) body.error .msg ul.list .alert::before{content:'Questa pagina si \E8\20 persa nella Faglia d\2019 Ombra: forse non esiste pi\F9 , o forse non hai ancora il permesso di vederla.'; display:block; max-width:500px; margin:14px auto 18px; font:italic 400 18px/1.55 'Playfair Display',Georgia,serif; color:#CDC4B4}
+html:not(.gv-skin) body.error .msg ul.list .alert b{display:inline-block; max-width:100%; padding:11px 18px; box-sizing:border-box; border:1px solid rgba(200,164,90,.4); border-left:3px solid #C8A45A; background:rgba(200,164,90,.08); font:500 14px/1.5 'Crimson Pro','Segoe UI',Arial,sans-serif; color:#F6EFE1}
+html:not(.gv-skin) body.error .msg ul.list .alert b span{font:inherit}
+html:not(.gv-skin) body.error .msg ul.list>li>div:not(.alert){margin:24px 0 0; padding:18px 0 0; border-top:1px solid #2D292E}
+html:not(.gv-skin) body.error .msg ul.list>li>div:not(.alert)>b{display:block; margin-bottom:10px; font:500 9.5px/1 'Crimson Pro','Segoe UI',Arial,sans-serif; letter-spacing:.3em; text-transform:uppercase; color:#8A8275}
+html:not(.gv-skin) body.error .msg ul.list>li ul{display:flex; flex-wrap:wrap; justify-content:center; gap:6px; margin:0; padding:0; list-style:none}
+html:not(.gv-skin) body.error .msg ul.list>li ul li{margin:0; padding:0; list-style:none}
+html:not(.gv-skin) body.error .msg ul.list>li ul a, html:not(.gv-skin) body.error .msg ul.list>li ul a b{display:inline-block; padding:8px 13px; border:1px solid #5A4D32; font:500 9.5px/1.2 'Crimson Pro','Segoe UI',Arial,sans-serif; letter-spacing:.14em; text-transform:uppercase; color:#CDC4B4!important; text-decoration:none!important; transition:border-color .2s, color .2s}
+html:not(.gv-skin) body.error .msg ul.list>li ul a b{padding:0; border:0}
+html:not(.gv-skin) body.error .msg ul.list>li ul a:hover{border-color:#C8A45A; color:#F6EFE1!important}
+html:not(.gv-skin) body.error .msg .darkbar{padding:22px 0 26px!important; background:none!important; border:0!important; text-align:center}
+html:not(.gv-skin) body.error .msg .darkbar input{padding:13px 28px!important; font-size:10.5px!important}
+@media (max-width: 600px){html:not(.gv-skin) body.error .msg .mainbg{padding:0 18px 4px} html:not(.gv-skin) body.error .msg .mtitle::after{font-size:27px} html:not(.gv-skin) body.error .msg::before{width:96px; height:96px; font-size:46px}}
+
+/* ---------- Oltre la Foschia: pagina di errore, persi nel Labirinto ---------- */
+html:not(.gv-skin) body.error .msg::before{content:'\2726'!important; font-family:'Playfair Display',Georgia,serif!important; font-weight:700!important; background:radial-gradient(circle at 35% 30%, #2D292E, #121113)!important; border:2px solid #C8A45A!important; box-shadow:inset 0 0 0 4px #121113, inset 0 0 0 5px rgba(240,207,134,.5), 0 0 40px rgba(255,179,71,.25)!important; color:#C8A45A!important}
+html:not(.gv-skin) body.error .msg .skin_tbl::after{content:'\2726'!important; font-family:'Playfair Display',Georgia,serif!important}
+html:not(.gv-skin) body.error .msg .skin_tbl::before{height:6px!important; background:#C8A45A!important; -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='6' viewBox='0 0 24 12' fill='none' stroke='%23000' stroke-width='1.6'%3E%3Cpath d='M0 11h4V1h12v8H8V5h4M16 11h8'/%3E%3C/svg%3E") left center / 12px 6px repeat-x; mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='6' viewBox='0 0 24 12' fill='none' stroke='%23000' stroke-width='1.6'%3E%3Cpath d='M0 11h4V1h12v8H8V5h4M16 11h8'/%3E%3C/svg%3E") left center / 12px 6px repeat-x}
+html:not(.gv-skin) body.error .msg .mtitle{font-family:'Playfair Display',Georgia,serif!important; font-weight:700!important; text-transform:none!important; letter-spacing:.01em!important}
+html:not(.gv-skin) body.error .msg .mtitle::before{font-family:'Playfair Display',Georgia,serif!important; font-weight:700!important; color:#C8A45A!important}
+html:not(.gv-skin) body.error .msg .mtitle::after{font-weight:600!important}
+/* la barra di emergenza: inchiostro e filo d'oro */
+html:not(.gv-skin) body>div:has(>.menuwrap){background:linear-gradient(180deg, #231F24, #131214)!important; border-bottom:2px solid #5A4D32!important; box-shadow:0 10px 26px rgba(0,0,0,.45)!important}
+html:not(.gv-skin) body>div:has(>.menuwrap)::before{font-family:'Playfair Display',Georgia,serif!important; font-weight:700!important; letter-spacing:.02em!important; text-transform:none!important; color:#C8A45A!important}
+html:not(.gv-skin) .menuwrap>ul>li>a, html:not(.gv-skin) .menuwrap>ul>li>a::before{color:#C8A45A!important}
