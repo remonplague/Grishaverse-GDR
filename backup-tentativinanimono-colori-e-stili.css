@@ -1,0 +1,526 @@
+@import url('https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@400; 500; 600; 700&family=dm+mono:wght@300; 400; 500&family=syne:wght@600; 700; 800&display=swap');
+
+/*=========================================================
+ forumfree structural base
+ native forumfree layout classes retained from the uploaded equilibrium skin.
+ visual theme below is original and customized for excelsior.========================================================= */
+body {background-attachment: fixed; margin: 0; padding: 0; text-align: center} div, table, .tabs.top, .tabs.bottom {margin: 0 auto}
+h1, h2, h3, h4, h5, h6 {margin: 0; padding: 0; font-size: 1em; font-weight: inherit}
+table {font-size: 1em} .mback, table.skin_tbl {width: 100%} table.color {table-layout: fixed; width: 100%}
+* {word-wrap: break-word} input, select {white-space: nowrap !important}
+button, input, select {cursor: pointer} input[type=text] {cursor: text}
+img, button, label, input, select {vertical-align: middle} label input, .color img {vertical-align: bottom} .color {max-width: 100%}
+img {max-width: 100%; height: auto; border: 0} .nav img, .buttons img, .mini_buttons img, button img, .up img, marquee img {max-width: none} #f_up {display: none; z-index: 9 !important}
+.board .mback, .tag .mback, .send img, #smilies img, .u_status, label, .up {cursor: pointer}
+ .container {position: relative} #cleardiv {clear: both; margin-bottom: -1em}
+.menuwrap {overflow: hidden} .reserved {z-index: 9; width: 100%; position: fixed !important; position: absolute; top: 0; left: 0} .reserved {visibility: hidden} .anchor {position: relative} .anchor * {position: absolute; top: -3em}
+.menuwrap ul {list-style-type: none; margin: 0; padding: 0; text-align: left}
+.menuwrap li {display: inline-block; vertical-align: middle; margin: 0; padding: 0}
+.menu ul {display: none; position: absolute; z-index: 9}
+.menuwrap li:hover > ul {display: block}
+.menuwrap .avatar, .menuwrap .nick {vertical-align: middle}
+.menu li {display: block !important}
+.menu li strong {display: block} .menuwrap a {display: block; direction: ltr} .menu a {cursor: pointer} .menuwrap form a {vertical-align: middle; display: inline-block}
+.left .submenu ul {top: 0; left: 100%} .right .submenu ul {top: 0; right: 100%} .submenu.alternative {position: relative}
+.left .icon ul, .right .menu ul {margin-left: -1em !important}
+.right .icon ul {margin-left: -2em !important}
+.left .icon:first-child ul, .left .submenu ul {margin-left: 0 !important}
+.menuwrap em, .yy em {font-size: 13px; font-weight: bold; font-style: normal; border-radius: 3px !important; padding: 3px 8px !important}
+.menuwrap input[type=submit] {font-size: 12px; padding: 3px !important}
+.menuwrap span {display: inline-block}
+.menuwrap .avatar {line-height: normal; overflow: hidden; max-width: none; width: 20px; height: 19px}
+.avatar {display: inline-block; max-width: 100%} .post .avatar {display: block}
+form {margin: 0; padding: 0} .menuwrap form {line-height: normal}
+.thumbs a {display: inline-block; vertical-align: middle; overflow: hidden; width: 40px; height: 40px; margin: 4px; padding: 0; border-radius: 4px; border: 0 !important}
+.thumbs a *, .menuwrap .avatar * {width: 100%; min-height: 100%; border-radius: 4px}
+#msg .cp .thumbs a {width: 32px; height: 32px; padding: 0}
+.group .thumbs a {width: 90%; height: 60px; margin: 0} .group .thumbs a * {min-height: 0}
+.thumb span {display: inline-block; vertical-align: middle; padding: 8px; text-align: center}
+.tmb {max-height: 100px} .desc img {border-radius: 4px; margin: 6px 6px 6px 0}
+.tabs.right {position: absolute; top: 0; left: 100%} .tabs.left {position: absolute; top: 0; right: 100%}:root .tabs.left.rotate {left: auto} @-moz-document url-prefix() {.tabs.right.rotate {margin-left: 1px}}
+.tabs.right.rotate {white-space: nowrap; text-align: left; -moz-transform: rotate(90deg); -ms-transform: rotate(90deg); -o-transform: rotate(90deg); -webkit-transform: rotate(90deg); -moz-transform-origin: bottom left; -ms-transform-origin: bottom left; -o-transform-origin: bottom left; -webkit-transform-origin: bottom left} .tabs.left.rotate {white-space: nowrap; text-align: right; -moz-transform: rotate(270deg); -ms-transform: rotate(270deg); -o-transform: rotate(270deg); -webkit-transform: rotate(270deg); -moz-transform-origin: bottom right; -ms-transform-origin: bottom right; -o-transform-origin: bottom right; -webkit-transform-origin: bottom right}
+.tabs.no_rotate li {display: block} .tabs.alternative li a {display: inline} .tabs.left.alternative li {text-align: right} .tabs.right.alternative li {text-align: left}
+.mleft_top, .mleft, .mleft_bottom, .mright_top, .mright, .mright_bottom, .msub {display: none}
+.mback_right {text-align: center} .plus, .minus {display: inline-block; background-position: center; background-repeat: no-repeat}
+div.aa, div.bb, div.cc, div.ww, div.xx, div.yy, div.zz {display: inline-block; vertical-align: middle; margin: 0; padding: 4px 1%}
+.reserved {display: inline-block; vertical-align: middle} .reserved {margin: 0; padding: 4px 1%} .sidebar .reserved {padding: 1px 2%} .justify {text-align: justify !important} .break {width: 100%; height: 0; visibility: hidden} .menuwrap .left, .sidebar.left {float: left} .menuwrap .right, .sidebar.right {float: right}
+.justify .left, .justify .lt, .skin_tbl, .sidebar, .navsub, .bb, .zz {text-align: left} .justify .right, .justify .rt, .yy {text-align: right} .aa, .ww, .xx, .title.bottom, .darkbar {text-align: center}
+.board .aa {width: 6%} .board .bb {width: 46%} .board .yy {width: 18%} .board .zz {width: 22%} .board .s {float: left; margin: 4px 12px 3px 4px; background-repeat: no-repeat}
+#centerdiv .board .aa {width: 8%} #centerdiv .board .bb {width: 60%} #centerdiv .board .zz {width: 26%}
+.forum .aa {width: 5%} .forum .bb {width: 41%} .forum .xx, .forum .yy {width: 13%} .forum .zz {width: 18%}
+.web {display: inline} .board .when, .forum .when {font-size: .9em}
+.forum .zz {position: relative} .forum .zz input {position: absolute; right: 5%; top: 20%}
+.stats .aa {width: 6%} .stats .zz {width: 90%} .side_stats .right, .side_online .right {width: 66%; padding-left: 2%} .side_stats .left, .side_online .left {width: 32%; text-align: center}
+dl {margin: 0} dl > *:last-child {margin: 0} dt:after {content:':'} dt, dd {display: inline; margin: 0 .4em 0 0}
+.mods dd:after, .subs dd:after, .birthday dd:after, .tags dd:after {content:', '} .mods dd:last-child:after, .subs dd:last-child:after, .birthday dd:last-child:after, .tags dd:last-child:after {content: none}
+.users, .groups, .lastreg, .birthday {list-style-type: none; margin: 6px 0 2px 0; padding: 0} .users li {display: inline; margin: 0; padding: 0}
+.groups dd {display: inline-block} .groups dd:before {content:'['} .groups dd:after {content:']'}
+.record dt:after {content: none} .record dd {font-weight: bold}
+.lastreg a {text-decoration: none; font-weight: bold}
+.ip_address dd:before {content:'[ '} .ip_address dd:after {content:' ]'} .online .ip_address dd:before {content:'['} .online .ip_address dd:after {content:']'} .members dt, .online dt, .profile .ip_address dt {display: none} .members dl, #msg .top dl {font-size: .8em !important}
+.online .aa {width: 6%} .online .bb {width: 30%} .online .yy {width: 42%; text-align: left} .online .zz {width: 14%; text-align: center}
+.group .left {width: 16%; font-weight: bold; text-align: left} .group .right {width: 80%; text-align: left}
+.group .aa {width: 10%} .group .bb {width: 22%} .group .cc {width: 14%; text-align: center} .group .xx {width: 16%; text-align: center} .group .yy {width: 8%; text-align: center} .group .zz {width: 18%; text-align: center}
+.members .aa {width: 6%} .members .bb {width: 24%} .members .cc {width: 14%; text-align: center} .members .xx {width: 12%} .members .yy, .members .zz {width: 16%; text-align: center}
+.online .thumbs a, .members .thumbs a, .group .thumbs a {margin: 0}
+.online .bb a, .members .bb a, .group .bb a {font-weight: bold}
+.online .bb div, .online .when, .members .bb div, .group .bb div {font-size: .8em}
+.online li .zz, .members li .zz, .group li .zz, .group li .ww {font-size: .9em}
+#msg .cp .aa {width: 5%} #msg .cp .bb {width: 34%} #msg .cp .xx {width: 23%; text-align: right} #msg .cp .yy {width: 5%; text-align: center} #msg .cp .zz {width: 16%} #msg .cp .title.bottom {text-align: right}
+.tabs2 div {cursor: pointer; height: 100%; padding: 1.5em 0}
+#user .forum .bb {width: 48%} #user .forum .yy {width: 14%} #user .forum .zz {width: 16%} #user .forum div.reserved {width: 4%; text-align: center} #user .forum .title.bottom {text-align: right}
+.profile .skin_tbl {text-align: center}
+.profile .reserved.left {width: 38%; vertical-align: top} .profile .reserved.right {width: 58%; overflow-x: auto} .profile dt.reserved {width: 28%} .profile dd.reserved {width: 68%} .profile .nick {display: inline-block} .profile #tab4 * {max-width: 100%; width: auto !important}
+.profile #tab2 dl:last-child dt:after {content: none}
+.profile dt, .tags dt, .u_group {font-weight: bold}
+.buttons a, .mini_buttons a {display: inline-block; white-space: nowrap}
+.buttons {text-align: right} .sidebar .buttons {text-align: center}
+.current_forum {font-weight: bold; font-size: .9em}
+.list, .list, .big_list, .main_list, .side_list, .tabs, .tabs2, .pages, .pages2 {list-style-type: none; margin: 0; padding: 0}
+.tabs li {margin: 0; padding: 0; white-space: nowrap}
+.pages {text-align: left} .pages li {display: inline; margin: 0; padding: 0 .2em}
+.pages li a {white-space: nowrap} .pages .current {font-weight: bold} .pages .current:before {content:'['} .pages .current:after {content:']'}
+.pages .lastpost:before {content:'('} .pages .lastpost:after {content:')'}
+.pages2 {display: inline; white-space: nowrap} .pages2 li {display: inline; margin: 0; padding: 0 .2em} .pages2:before {content:'('} .pages2:after {content:')'}
+.nav {list-style-type: none; margin: 0 auto .5em auto; padding: 1px; text-align: left} .nav li {display: inline; margin: 0; padding: 0}
+#blog .nav, #forum .nav, #topic .nav {margin: 0 auto}
+.reg .sunbar, .reg .darkbar {text-align: center}
+.reg, .tag, .board .skin_tbl, .sidebox {margin: 0 auto 1.5em auto}
+.fast.send {margin: 1.5em 0 0 0} .fast.send.alternative .skin_tbl {width: 50%; min-width: 400px; text-align: center}
+.tag li, .side_tag li {text-align: left; padding: 2px}
+.summary {margin: 3em 0 0 0} .summary .list {height: auto !important; height: 400px; max-height: 400px; overflow: auto}
+.poll {margin: 1.5em 0} .poll .left {width: 60%; text-align: left} .poll .center {width: 20%; text-align: center} .poll .right {width: 14%; text-align: center}
+.side_poll .left {width: 70%; text-align: left} .side_poll .right {width: 22%; text-align: center}
+.bar, .bar span {position: relative; overflow-y: hidden} .bar div {position: absolute; top: 0; left: 0; height: 100%}
+.mdesc:before {content:', '}
+.post .center {vertical-align: top}
+.post .top .left {max-width: 200px} .post .center .left {max-width: 300px; min-width: 150px; padding: 0; text-align: center}
+.article .top .right em {font-style: normal}
+.post .when span, .post .who span, .summary .when span {font-weight: bold}
+div.rep_pos a, dl.rep_pos dd a {font-weight: bold; color: #080 !important} div.rep_neg a, dl.rep_neg dd a {font-weight: bold; color: #D22}
+.points {white-space: nowrap}
+.points em {font-size: 12px; font-weight: bold; font-style: normal}
+.points_pos {color: #080} .points_neg {color: #D22}
+.points img, .popup .close {cursor: pointer} .points .opacity {opacity: .6; cursor: default}
+#pop_profile {width: 380px; height: 150px} #pop_profile div {height: 130px; padding: 10px; overflow-y: auto}
+.popup {z-index: 9; display: none; width: 300px; border: 1px solid rgba(0, 0, 0, .2); box-shadow: 0 0 8px rgba(0, 0, 0, .3)}
+.popup .close {z-index: 9; position: absolute; left: 99%; width: 40px; height: 30px; margin: 0; padding: 0; border: 0; background: transparent url('https://img.forumfree.net/index_file/close2.png') no-repeat center; opacity: .8}
+.popup .close:hover {margin: 0; padding: 0; border: 0; opacity: 1}
+.popup > div {font-size: .9em; text-align: left; background: #FFF}
+.popup p {margin: 0; padding: 25px 0; text-align: center}
+.pop_points div {height: 100px; padding: 10px; overflow-y: auto} .popup .users {font-size: .9em}
+.quote_top a {padding: 0 10px; background: transparent url('https://img.forumfree.net/index_file/q.png') center no-repeat}
+.fancytop {margin: .5em; font-weight: bold; font-size: .8em; text-align: center} a.fancyborder {display: inline-block; max-width: 98%; min-width: 30%; margin: 0; padding: 4px} div.fancyborder {position: relative; width: 45%; margin: 0 auto; padding: 8px 2% 8px 4%; line-height: 200%; text-align: center} div.fancyborder img {position: absolute; top: 50%; left: 3%; margin-top: -8px}
+.post .bottomborder {width: 96px; height: 15px; margin: 0; clear: both}
+.ffmsign {font-size: smaller; font-style: italic} .ffmsign a {text-decoration: none; font-weight: normal} .quote .ffmsign {display: none}
+.note {background:rgba(0, 0, 0, 0.6) none repeat scroll 0 0; color: #FFF; width: 100%; line-height: 32px; font-size: 14px; box-shadow: 0 0 5px rgba(0, 0, 0, 0.2); padding: 3px 0; left: 0; top: 0; position:fixed!important; position:absolute; z-index: 9; text-align:center; cursor:pointer}
+#search.posts .post {margin: 10px 0} #msg .big_list .on a {font-weight: bold !important}
+#markdiv {background: #F3F3F3; padding: 5px; margin: 10px} #markdiv .list-users {width: 95%; max-height: 150px; overflow-x:auto; white-space:nowrap; margin: 10px auto; overflow-y:hidden; vertical-align:middle; position:relative; padding: 5px} #markdiv .list-users div {cursor:pointer; display:inline-block; margin:auto 4px} #markdiv .list-users b {display:block; margin: 10px auto} #markdiv .markmax {color: #FFF; background: #DC2D2D; border-radius: 5px; padding: 5px; position:absolute; top: 5px; width: 50%; left: 50%; transform:translate(-50%, 0)} #markdiv img {height: 50px; width: 50px; border-radius: 100%} #markdiv mark {display:block; margin-top: 5px; max-width: 80px; text-overflow:ellipsis; word-break:inherit; overflow:hidden} #markdiv form {margin-bottom: 10px} #markdiv form input {margin:auto 4px} .color mark, #markdiv mark {cursor:pointer; background: #FFEB3B; padding: 3px; border-radius: 5px; font-weight: 700} .atwho-view {position:absolute; top: 0; left: 0; display:none; margin-top: 18px; background:white; color:black; border: 1px solid #DDD; border-radius: 3px; box-shadow: 0 0 5px rgba(0, 0, 0, .1); min-width: 120px; z-index: 9!important} .atwho-view .atwho-header {padding: 5px; margin: 5px; cursor:pointer; border-bottom:solid 1px #EAEFF1; color: #6F8092; font-size: 11px; font-weight: 700} .atwho-view .atwho-header .small {color: #6F8092; float:right; padding-top: 2px; margin-right: -5px; font-size: 12px; font-weight: 400} .atwho-view .atwho-header:hover {cursor:default} .atwho-view .cur {background: #36F; color:white} .atwho-view .cur small {color:white} .atwho-view strong {color: #36F} .atwho-view .cur strong {color:white} .atwho-view ul {list-style:none; padding: 0; margin:auto; max-height: 200px; overflow-y:auto} .atwho-view ul li {display:block; padding: 5px 10px; border-bottom: 1px solid #DDD; cursor:pointer; text-align:left} .atwho-view li img {width: 25px; height: 25px} .atwho-view small {font-size:smaller; color: #777; font-weight: 400} #msg .tagged {background-color: #FFEB3B1f} #msg .tagged.on {background-color: #FFEB3B63} .grecaptcha-badge {bottom: 100px!important}
+img:not([width]):not([height]) {width: 20px; height: 20px}
+.forumfree-modal div[id^="emoticon-popup"] {max-width: 860px; vertical-align: top} .forumfree-modal div {max-width: 200px; cursor: pointer} .forumfree-modal div {transition: transform .1s} .forumfree-modal div {transform: scale(1.1)}
+.forumfree-modal div[id^="emoticon-popup"] ul {list-style: none; text-align: center; max-height: 300px; overflow: auto} .forumfree-modal div {display: inline-block; margin: 1em} .forumfree-modal[class*="emoticon-popup"] {background: none}
+.dice-roll {margin-top: .7em} .dice-roll summary {outline: none; cursor: pointer} .dice-roll dt {text-decoration: underline} .dice-roll dt em {font-style: normal} .dice-roll dd:not(:last-child):after {content: ' -'} .dice-time {font-size: .7em}
+.dice-roll .dice-low {color: indianred} .dice-roll .dice-medium {color: darkorange} .dice-roll .dice-high {color: mediumseagreen} .dice-roll .dice-highest {color: forestgreen} .dice-roll summary > span:before {content: '\1F3B2'}
+.youtube-frame {position: relative; width: 560px; padding-bottom: 315px} .youtube-embed {position: absolute; top: 0; left: 0; width: 560px; height: 315px}
+.answer-title {font-size: 2em; text-align: center; font-weight: bold; margin: 1em 0}
+.answer-info img {width: 30px; height: 30px; border-radius: 100%}
+.answer-info a {display: block}
+.answers td {padding-bottom: .5em}
+.answers .list li:not(.row-single-data) > div {width: 32%}
+.answers .list .row-single-data {width: 32%; display: inline-block}
+.answers .legend, .answers .row-mine {font-weight: bold}
+.answers .list li {padding: .4em}
+.answers .right .remove, .answers .right .answer-error {color: #F44435}
+.answers .right .answer-removed {color: #2896F3}
+.answers .right img {width: 15px}
+.answers .double-title {font-size: 1.2em; text-align: left; font-weight: bold}
+.answers .double-votes {border: none; margin-bottom: 1em}
+.answers .right.answer-remove > * > img {display: block; margin: auto}
+.answers .double-votes .answer-remove > * {width: 45%; display: inline-block}
+.answers .right.answer-remove > a:hover {transform: scale(1.2); display: inline-block}
+.answers .ban {color: #DEA806}
+.double-votes summary {cursor: pointer; outline: none; user-select: none}
+.double-votes details[open] summary ~ * {animation: details .5s ease-in-out}
+@keyframes details {0% {opacity: 0; margin-left: -15px} 100% {opacity: 1; margin-left: 0}}
+.gsc-control-cse {background: transparent !important; border: 0 !important} table.gsc-search-box {width: 50% !important} .gs-result {text-align: left}
+.right-top-icons img:not(#emoticons) {margin-right: 5px}
+.box_visitatore .u_title:before {content:''; background: url('https://img.forumfree.net/style_images/avatar_nn.png'); margin: -6px 6px 12px; overflow: hidden; background-size: cover; border: 2px solid #128B86; width: 100px; display: inline-block; padding: 3px; border-radius: 50%; box-shadow: 0 0 5px #0009, inset 0 0 5px #000; height: 100px; max-width: 100px; background-position: center; background-repeat: no-repeat}
+
+.signature {width: 100%; max-height: 200px; overflow:auto}
+.details [src] {max-width: 100px}
+kbd {display: inline-block; vertical-align: middle; -webkit-appearance: textfield; -moz-appearance: textfield; text-align: left; white-space: nowrap; overflow: hidden; height: 15px; padding: 2px 1px; border: 1px groove #A9A9A9; background-color: #FFF; color: #000; font: 13px arial} kbd[placeholder]:empty:after {display: block; content: attr(placeholder); opacity:.6} [rows] {white-space: pre-wrap; overflow-y: auto; resize: vertical; font-family: monospace}
+
+/*=========================================================
+ excelsior � forumfree skin
+ marvel gdr / Heroic Age / Y2K newsroom + superhero archive========================================================= */:root {--ex-bg: #060B13; --ex-bg2: #0A1320; --ex-panel: #101B29; --ex-panel2: #17283B; --ex-paper: #EEE5DF; --ex-paper2: #DED1CB;
+ --ex-ink: #171C28; --ex-text: #DCE4EC; --ex-muted: #8F9BAA; --ex-line: #33465D; --ex-red: #D9434F; --ex-red2: #F27078;
+ --ex-blue: #347BC4; --ex-blue2: #76B7EF; --ex-gold: #D6AD5E; --ex-shadow: 0 14px 38px rgba(0, 0, 0, .43); --ex-radius: 3px}
+html {background:var(--ex-bg)}
+body {min-height: 100vh; margin: 0; color:var(--ex-text); background:radial-gradient(circle at 75% 0, rgba(52, 123, 196, .12), transparent 30%), radial-gradient(circle at 12% 45%, rgba(217, 67, 79, .09), transparent 27%), linear-gradient(180deg, #09111D, #04070C); font: 13px/1.55 'Archivo Narrow', Arial, sans-serif; letter-spacing:.01em}
+body:before {content:''; position:fixed; inset: 0; z-index: -1; pointer-events:none; opacity:.21; background-image:linear-gradient(rgba(255, 255, 255, .02) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .016) 1px, transparent 1px); background-size: 5px 5px}
+* {box-sizing:border-box}::selection {color: #FFF; background:var(--ex-red)}
+a {color:var(--ex-blue2); text-decoration:none; transition:.18s} a:hover {color: #FFF}
+.container, .tabs.top, .tabs.bottom {max-width:min(1320px, calc(100% - 24px)); max-width: 1320px} .container {margin: 10px auto 24px; padding: 8px; color:var(--ex-text); background:rgba(4, 8, 14, .88); border: 1px solid #162436; box-shadow: 0 25px 70px rgba(0, 0, 0, .52)}
+.skin_tbl, table.mainbg, .reg, .tag, .sidebox {color:var(--ex-text); background:var(--ex-panel); border: 1px solid var(--ex-line); border-radius:var(--ex-radius); box-shadow:inset 0 1px rgba(255, 255, 255, .045)}
+.list>*, .list>*, .big_list>*, .main_list>*, .side_list>* {color:var(--ex-text)}
+.menuwrap {position:relative; z-index: 9; width:min(1320px, calc(100% - 24px)); min-height: 62px; margin: 10px auto 8px; padding: 0 12px; overflow:visible; color:var(--ex-text); background:linear-gradient(180deg, #131F2E, #070C13); border: 1px solid #34485F; border-radius: 3px; box-shadow:var(--ex-shadow), inset 0 1px rgba(255, 255, 255, .07); line-height: 60px}
+.menuwrap:before {content:'EXCELSIOR'; float:left; min-width: 235px; height: 60px; margin-right: 13px; padding: 0 20px 0 10px; color: #F3E7DC; border-right: 1px solid #34485F; font: 800 italic 29px/60px 'Syne', sans-serif; letter-spacing: -2px; text-shadow: 2px 2px 0 #9F313D} .menuwrap:after {content:''; position:absolute; left: 18px; top: 46px; width: 170px; height: 2px; background:linear-gradient(90deg, var(--ex-red), var(--ex-blue), transparent)}
+.menuwrap .left, .menuwrap .right {position:relative; z-index: 2} .menuwrap li {line-height: 60px} .menuwrap a {height: 60px; padding: 0 10px; color: #D9E0E7!important; font: 500 9px 'DM Mono', monospace; letter-spacing:.03em; text-transform:uppercase} .menuwrap li:hover>a {color: #FFF!important; background:rgba(255, 255, 255, .035); box-shadow:inset 0 -3px var(--ex-red)}
+.menuwrap ul ul {min-width: 190px; padding: 5px; line-height:normal; background: #0A111C; border: 1px solid #3B5067; box-shadow: 0 16px 28px rgba(0, 0, 0, .48)} .menuwrap ul ul li {display:block!important; line-height:normal} .menuwrap ul ul a {height:auto; padding: 9px 10px; border-bottom: 1px solid #1D2E41; color: #BDC8D3!important} .menuwrap ul ul a:hover {color: #FFF!important; background: #17283B; box-shadow:inset 3px 0 var(--ex-red)}
+.menuwrap .avatar {width: 34px; height: 34px; border: 1px solid #6D7D8D; border-radius: 50%} .menuwrap .nick {color:var(--ex-red2); font: 600 10px 'DM Mono'}
+.ex-forum-header {position:relative; width:min(1320px, calc(100% - 24px)); min-height: 310px; margin: 0 auto 9px; overflow:hidden; background:linear-gradient(90deg, rgba(5, 10, 18, .1), rgba(5, 10, 18, .5)), url('assets/hero-city.svg') center 43%/cover; border: 1px solid #3A4D63; box-shadow:var(--ex-shadow)} .ex-forum-header:after {content:''; position:absolute; inset: 0; background:linear-gradient(90deg, rgba(5, 9, 15, .12) 0, transparent 48%, rgba(5, 9, 15, .73) 100%); pointer-events:none} .ex-forum-header__copy {position:absolute; z-index: 2; right: 6%; top: 50%; width: 43%; transform:translatey(-50%)} .ex-forum-header__eyebrow {color: #F2E5DB; font: 500 11px 'DM Mono'; letter-spacing: 6px; text-transform:uppercase} .ex-forum-header__title {margin: 4px 0; color: #EEE2D8; font: 800 italic clamp(50px, 6vw, 88px)/.84 'Syne'; letter-spacing: -6px; text-shadow: 0 4px #A5323D, 0 8px #174D85, 0 14px 20px rgba(0, 0, 0, .5)} .ex-forum-header__subtitle {color: #CDD8E3; font: 10px/1.6 'DM Mono'} .ex-forum-header__button {display:inline-block; margin-top: 15px; padding: 9px 17px; color: #FFF!important; background: linear-gradient(#E55C65,#B93642); border: 1px solid #EC9299; font: 600 9px 'DM Mono'; text-transform:uppercase}
+.nav {margin: 8px auto!important; padding: 9px 12px; color:var(--ex-muted); background: #09111C; border: 1px solid #2A3B50; border-radius: 3px; font: 9px 'DM Mono'} .nav a {color:var(--ex-red2)!important; font-weight: 500!important}
+.mback {background:transparent} .mtitle, .title.top, .darkbar, .reg .darkbar {position:relative; min-height: 38px; padding: 9px 14px; color: #F1E5DC; background:linear-gradient(180deg, #27394D, #111D2B); border: 1px solid #53667C; border-bottom-color: #2B3D52; border-radius: 3px 3px 0 0; box-shadow:inset 0 1px rgba(255, 255, 255, .11); font: 700 16px/18px 'Syne', sans-serif; letter-spacing:-.02em; text-align:left; text-transform:uppercase} .mtitle:before, .title.top:before {content:'✦ '; margin-right: 8px; color:var(--ex-red)} .mtitle:after, .title.top:after {content:''; position:absolute; left: 14px; bottom: 4px; width: 68px; height: 2px; background:linear-gradient(90deg, var(--ex-red), var(--ex-blue))} .title.bottom {padding: 9px 12px; background: #09111C; border: 1px solid #27394B; border-radius: 0 0 3px 3px} .plus, .minus {width: 15px; height: 15px; border: 1px solid #8392A1; border-radius: 50%; background-color: #111D2B}
+.board .skin_tbl {margin: 0 auto 11px; padding: 0; overflow:hidden; background:var(--ex-paper); border-color: #66778B} .board .big_list {padding: 7px; background: #CFC4C0} .board .big_list>* {min-height: 86px; margin: 0 0 6px; padding: 10px 12px; color:var(--ex-ink); background:linear-gradient(105deg, #F3EBE5, #E3D6D1 75%); border: 1px solid #A69B9D; border-left: 5px solid #2B5F9D; border-radius: 2px; box-shadow:inset 0 1px rgba(255, 255, 255, .75)} .board .big_list>*:last-child {margin-bottom: 0} .board .big_list>*:hover {background:linear-gradient(105deg, #FFF8F1, #EADBD5 75%); border-left-color:var(--ex-red)} .board .on {border-left-color:var(--ex-red)} .board .aa {width: 55px; padding-right: 10px; color:var(--ex-red); font-size: 24px; text-align:center} .board .aa img {max-width: 42px; filter:grayscale(1) contrast(1.2)} .board .bb {width:calc(58% - 55px); padding: 3px 13px; border-right: 1px solid #A69B9D} .board .web a {color: #172033!important; font: 700 20px/1.15 'Syne', sans-serif; letter-spacing:-.03em; text-transform:uppercase} .board .web a:hover {color:var(--ex-red)!important} .board .desc {margin-top: 5px; color: #5E5B62; font-size: 11px; line-height: 1.4} .board .subs {margin-top: 5px; color: #777178; font: 8px 'DM Mono'} .board .subs a {color: #225F99!important} .board .yy {width: 12%; color: #6D6A72; font: 500 8px 'DM Mono'; text-transform:uppercase} .board .yy em {display:block; color:var(--ex-red); font-size: 13px} .board .zz {width: 27%; padding: 9px 11px; color: #6A6670; background: #D8CCC8; border: 1px solid #A69B9D; border-radius: 2px; font: 8px/1.45 'DM Mono'} .board .zz .where, .board .zz .who, .board .zz .when {display:block; max-width: 100%!important; overflow:hidden; white-space:nowrap; text-overflow:ellipsis} .board .zz .where a {color: #172033!important} .board .zz .who a {color: #A22F3B!important} .mods {margin-top: 5px; color: #777178; font-size: 9px}
+.forum .skin_tbl {padding: 0; overflow:hidden; background:var(--ex-paper); border-color: #66778B} .forum .big_list {padding: 7px; background: #CFC4C0} .forum .big_list>* {min-height: 69px; margin-bottom: 5px; padding: 8px 10px; color:var(--ex-ink); background: #EEE5DF; border: 1px solid #AAA0A1; border-radius: 2px} .forum .big_list>*:hover {background: #FFF7F0; border-color: #7F8EA0} .forum .aa {width: 45px; color:var(--ex-red); text-align:center} .forum .bb {width: 48%; padding: 3px 14px; border-left: 1px solid #AAA0A1} .forum .web a {color: #172033!important; font: 700 16px 'Syne'; text-transform:uppercase} .forum .desc {margin-top: 3px; color: #68636A; font-size: 10px} .forum .xx, .forum .yy {color: #6B6870; font: 8px 'DM Mono'; text-align:center} .forum .yy em {display:block; color:var(--ex-red); font-size: 12px} .forum .zz {width: 22%; padding: 7px 10px; color: #66626A; background: #D8CCC8; border: 1px solid #AAA0A1; border-radius: 2px; font: 8px 'DM Mono'} .forum .who, .forum .when {display:block; overflow:hidden; white-space:nowrap; text-overflow:ellipsis} .forum .who a {color: #A22F3B!important} .forum .annuncio, .forum .importante {background:linear-gradient(90deg, rgba(217, 67, 79, .16), #EEE5DF); border-color: #B45C63}
+.post {margin-bottom: 11px!important; overflow:hidden; color:var(--ex-ink); background:var(--ex-paper); border: 1px solid #53677F!important; border-radius: 3px; box-shadow: 0 10px 28px rgba(0, 0, 0, .25)} .post .top {min-height: 38px; color: #B9C5D0; background:linear-gradient(180deg, #26394D, #101C2A); border-bottom: 1px solid #53677F} .post .top .left, .post .top .right {padding: 8px 12px} .post .center {background:var(--ex-paper)} .post .center .left {width: 210px; min-width: 210px; max-width: 210px; padding: 14px!important; vertical-align:top; background:linear-gradient(180deg, #13243A, #0B1523); border-right: 1px solid #53677F; color: #DBE4EC} .post .center .right {min-height: 270px; padding: 22px 26px; color: #292A31; background: linear-gradient(#F2E9E3,#E7DCD7); font-size: 13px; line-height: 1.72; text-align:left} .post .nick {margin: 0 0 11px; color: #F37A81!important; font: 800 22px/1 'Syne'; letter-spacing:-.04em; text-align:center; text-transform:uppercase} .post .nick a {color:inherit!important} .post .avatar {display:block; width: 165px; margin: 0 auto 12px; overflow:hidden; background: #070C13; border: 2px solid #7C8C9D; border-radius: 2px; box-shadow: 0 8px 20px rgba(0, 0, 0, .35)} .post .avatar img {width: 165px!important; max-width: 165px!important; height:auto; filter:saturate(.85) contrast(1.05)} .post .details {color: #9CABB9; font: 8px/1.65 'DM Mono'; text-align:left; text-transform:uppercase} .post .details dl {padding: 4px 0; border-bottom: 1px solid #263A50} .post .details dt {color: #6F8498} .post .details dd {color: #D0DAE3} .post .bottom {min-height: 37px; padding: 7px 10px; background: #0A1421; border-top: 1px solid #30455C} .post .signature {max-height: 220px; margin-top: 24px; padding-top: 14px; overflow:auto; color: #5F5B63; border-top: 1px solid #AFA3A2} .post .mini_buttons a, .mini_buttons a, .buttons a {margin: 2px; padding: 6px 10px; color: #E1E8EE!important; background: #182A3D; border: 1px solid #526980; border-radius: 2px; font: 500 8px 'DM Mono'; text-transform:uppercase} .post .mini_buttons a:hover, .mini_buttons a:hover, .buttons a:hover {color: #FFF!important; background:var(--ex-red); border-color: #F07D84}
+.profile .skin_tbl {padding: 10px; overflow:hidden; background: #0B1522} .profile .reserved.left {width: 31%; padding: 18px; vertical-align:top; background: #13243A; border: 1px solid #455C74} .profile .reserved.right {width: 67%; padding: 18px; vertical-align:top; overflow-x:auto; color:var(--ex-ink); background:var(--ex-paper); border: 1px solid #66778B} .profile .avatar {width: 200px; overflow:hidden; border: 2px solid #7B8B9C; border-radius: 2px} .profile .nick {margin: 10px 0 15px; color:var(--ex-red2); font: 800 31px 'Syne'; text-transform:uppercase} .profile .tabs {display:flex; flex-wrap:wrap; gap: 5px; margin: 0 0 12px; padding: 7px; background: #0A1421; border: 1px solid #334B64; border-radius: 2px} .profile .tabs li {display:inline-block} .profile .tabs a {display:block; padding: 8px 12px; color: #D0D9E1!important; background: #172A3D; border: 1px solid #486079; border-radius: 2px; font: 500 8px 'DM Mono'; text-transform:uppercase} .profile .tabs a:hover, .profile .tabs .current a {color: #FFF!important; background:var(--ex-red); border-color: #F07880} .profile dl, .profile .list>* {padding: 8px 4px; color: #36343A!important; background:transparent; border-bottom: 1px solid #B0A5A3; font-size: 10px} .profile dt {color: #706A70}
+.stats .skin_tbl, .online .skin_tbl, .members .skin_tbl, .group .skin_tbl {padding: 7px; background: #0B1522} .stats .list>*, .online .list>*, .members .list>*, .group .list>* {margin-bottom: 5px; padding: 9px; color: #DCE4EC; background: #13243A; border: 1px solid #334B64; border-radius: 2px} .stats .aa, .online .aa, .members .aa, .group .aa {color:var(--ex-red)} .online .bb a, .members .bb a, .group .bb a, .lastreg a {color:var(--ex-red2)!important} .groups a {color:var(--ex-blue2)!important}
+input {min-height: 31px; padding: 6px 8px} textarea {padding: 10px; line-height: 1.55} .send input {padding: 7px 13px; color: #FFF!important; background:linear-gradient(#DE5862, #B93340)!important; border: 1px solid #EF8A91!important; border-radius: 2px!important; font: 600 9px 'DM Mono'!important; text-transform:uppercase} .send input[type=submit]:hover, button:hover, input[type=button]:hover, input[type=submit]:hover, input[type=reset]:hover {filter:brightness(1.12)}
+.quote, .code, .spoiler {margin: 12px 0; padding: 12px; color: #34343B; background: #DED2CD; border: 1px solid #A89D9C; border-left: 4px solid var(--ex-blue)} .quote_top, .code_top, .spoiler_top {margin-bottom: 7px; color: #A22F3B; font: 600 9px 'DM Mono'; text-transform:uppercase} .quote .quote {background: #EEE5DF} .poll .bar {height: 12px; background: #C8BBB7; border: 1px solid #A69B9D} .poll .bar div {background:linear-gradient(90deg, var(--ex-blue), var(--ex-red))}
+.pages a, .pages2 a {display:inline-block; padding: 4px 7px; color: #CED8E1!important; background: #13243A; border: 1px solid #3E566E; border-radius: 2px} .pages a:hover, .pages .current {color: #FFF!important; background:var(--ex-red)} .current_forum {color:var(--ex-red2)}
+.tag .list, .side_tag .list {padding: 7px} .tag .list>*, .side_tag .list>* {margin-bottom: 4px; padding: 7px; color: #D9E2EA; background: #13243A; border: 1px solid #334B64} .popup {color: #202631; background:var(--ex-paper); border: 1px solid #6E7D8E} .popup>div {background:var(--ex-paper)}::-webkit-scrollbar {width: 7px; height: 7px}::-webkit-scrollbar-track {background: #08111D}::-webkit-scrollbar-thumb {background: #365A80; border: 1px solid #08111D}::-webkit-scrollbar-thumb:hover {background:var(--ex-red)}
+@media(max-width: 760px) {.container, .tabs.top, .tabs.bottom, .menuwrap, .ex-forum-header {width:calc(100% - 10px)} .menuwrap {min-height:auto; padding: 8px; line-height: 1.4} .menuwrap:before {float:none; display:block; min-width: 0; height: 46px; margin: 0 0 5px; padding: 0; border-right: 0; border-bottom: 1px solid var(--ex-line); line-height: 46px; text-align:center} .menuwrap:after {left: 50%; top: 43px; transform:translatex(-50%)} .menuwrap .left, .menuwrap .right {display:block; float:none} .menuwrap li {line-height: 32px} {display:none} .ex-forum-header {min-height: 330px} .ex-forum-header__copy {left: 7%; right: 7%; top:auto; bottom: 25px; width:auto; transform:none} .board .big_list>*, .forum .big_list>* {display:grid; grid-template-columns: 45px 1fr; gap: 4px} .board .aa, .forum .aa {grid-row: 1/span 2; width:auto} .board .bb, .forum .bb {width:auto; border: 0} .board .yy, .forum .xx, .forum .yy {display:none} .board .zz, .forum .zz {grid-column: 2; width:auto; margin: 0} .post .center .left {width: 115px; min-width: 115px; max-width: 115px; padding: 8px!important} .post .avatar, .post .avatar img {width: 90px!important; max-width: 90px!important} .profile .reserved.left, .profile .reserved.right {display:block; width: 100%; margin-bottom: 8px}}
+
+/*=========================================================
+ excelsior � menuwrap + topbar unificati
+ richiede excelsior_unified_menu.html========================================================= */
+
+.menuwrap.ex-unified-menu {position: relative;
+ z-index: 9;
+ display: flex;
+ align-items: stretch;
+ width: min(1600px, calc(100% - 20px));
+ min-height: 58px;
+ margin: 10px auto 8px;
+ padding: 0 10px 0 0;
+ overflow: visible;
+ color: #E8EDF3;
+ background:
+ linear-gradient(180deg, rgba(255, 255, 255, .035), transparent 42%),
+ linear-gradient(180deg, #111B29, #070C13);
+ border: 1px solid #34485F;
+ border-radius: 3px;
+ box-shadow:
+ inset 0 1px rgba(255, 255, 255, .08),
+ 0 5px 18px rgba(0, 0, 0, .38);
+ line-height: normal}
+
+.menuwrap.ex-unified-menu::before,
+.menuwrap.ex-unified-menu::after {content: none !important;
+ display: none !important}
+
+.ex-menu-brand {position: relative;
+ order: 0;
+ flex: 0 0 245px;
+ align-self: stretch;
+ display: flex !important;
+ flex-direction: column;
+ justify-content: center;
+ height: auto !important;
+ padding: 0 25px 0 20px !important;
+ color: #F7ECDF !important;
+ border-right: 1px solid #334154;
+ background:
+ radial-gradient(circle at 18% 48%, rgba(217, 67, 79, .10), transparent 42%),
+ rgba(0, 0, 0, .12);
+ text-transform: uppercase}
+
+.ex-menu-brand::after {content: '';
+ position: absolute;
+ left: 20px;
+ right: 32px;
+ bottom: 9px;
+ height: 2px;
+ background: linear-gradient(90deg, var(--ex-red), var(--ex-blue), transparent)}
+
+.ex-menu-brand strong {display: block;
+ color: #F7ECDF;
+ font: 800 italic 29px/1 'Syne', sans-serif;
+ letter-spacing: -2px;
+ text-shadow: 2px 2px 0 #93313B}
+
+.ex-menu-brand span {display: block;
+ margin-top: 3px;
+ color: #AAB9C9;
+ font: 500 7px/1 'DM Mono', monospace;
+ letter-spacing: 5px}
+
+.ex-menu-primary {order: 1;
+ flex: 1 1 auto;
+ min-width: 0;
+ display: flex;
+ align-items: stretch;
+ margin: 0;
+ padding: 0 8px;
+ white-space: nowrap}
+
+.ex-menu-primary a {position: relative;
+ display: flex !important;
+ align-items: center;
+ height: 58px !important;
+ padding: 0 10px !important;
+ color: #D9E0E7 !important;
+ background: transparent !important;
+ box-shadow: none !important;
+ font: 500 9px/58px 'DM Mono', monospace !important;
+ letter-spacing: .03em;
+ text-transform: uppercase}
+
+.ex-menu-primary a::after {content: '';
+ position: absolute;
+ left: 10px;
+ right: 10px;
+ bottom: 0;
+ height: 3px;
+ background: var(--ex-red);
+ transform: scalex(0);
+ transition: transform .18s ease}
+
+.ex-menu-primary a:hover {color: #FFF !important;
+ background: rgba(255, 255, 255, .035) !important}
+
+.ex-menu-primary a:hover::after {transform: scalex(1)}
+
+/* I due menu nativi vengono accostati a destra e letti da destra verso sinistra. */
+.menuwrap.ex-unified-menu > .right,
+.menuwrap.ex-unified-menu > .left {position: relative;
+ z-index: 4;
+ float: none !important;
+ flex: 0 0 auto;
+ display: flex !important;
+ flex-direction: row-reverse;
+ align-items: stretch;
+ justify-content: flex-start;
+ margin: 0 !important;
+ padding: 0 !important;
+ white-space: nowrap}
+
+.menuwrap.ex-unified-menu > .right {order: 2; margin-left: auto !important}
+.menuwrap.ex-unified-menu > .left {order: 3}
+
+.menuwrap.ex-unified-menu > .right > li,
+.menuwrap.ex-unified-menu > .left > li {position: relative;
+ display: flex !important;
+ align-items: center;
+ height: 58px;
+ margin: 0;
+ padding: 0;
+ line-height: normal;
+ direction: ltr}
+
+.menuwrap.ex-unified-menu > .right > li > a,
+.menuwrap.ex-unified-menu > .left > li > a,
+.menuwrap.ex-unified-menu > .right > li > span,
+.menuwrap.ex-unified-menu > .left > li > span,
+.menuwrap.ex-unified-menu > .right > li > form,
+.menuwrap.ex-unified-menu > .left > li > form {display: flex;
+ align-items: center;
+ justify-content: center;
+ height: 58px}
+
+.menuwrap.ex-unified-menu > .right > li > a,
+.menuwrap.ex-unified-menu > .left > li > a {padding: 0 10px !important;
+ color: #D9E0E7 !important;
+ background: transparent;
+ border-left: 1px solid rgba(74, 91, 111, .34);
+ box-shadow: none;
+ font: 500 8px/58px 'DM Mono', monospace;
+ letter-spacing: .02em;
+ text-transform: uppercase}
+
+.menuwrap.ex-unified-menu > .right > li:hover > a,
+.menuwrap.ex-unified-menu > .left > li:hover > a {color: #FFF !important;
+ background: rgba(255, 255, 255, .045);
+ box-shadow: inset 0 -3px var(--ex-red)}
+
+/* L'elemento che contiene l'avatar resta il primo sul lato destro. */
+.menuwrap.ex-unified-menu .ex-avatar-item {order: -999 !important;
+ padding: 0 5px 0 10px !important}
+
+.menuwrap.ex-unified-menu .ex-avatar-item > a,
+.menuwrap.ex-unified-menu .ex-avatar-item > span {padding: 0 !important;
+ border-left: 1px solid #34485F;
+ box-shadow: none !important}
+
+.menuwrap.ex-unified-menu .avatar {display: block !important;
+ width: 40px !important;
+ height: 40px !important;
+ margin: 0 4px 0 10px;
+ overflow: hidden;
+ border: 1px solid #72859A;
+ border-radius: 50%;
+ background: #0B1420;
+ box-shadow: 0 0 0 2px rgba(217, 67, 79, .13);
+ line-height: normal}
+
+.menuwrap.ex-unified-menu .avatar img,
+.menuwrap.ex-unified-menu .avatar * {width: 100% !important;
+ height: 100% !important;
+ min-height: 100%;
+ object-fit: cover;
+ border-radius: 50% !important}
+
+.menuwrap.ex-unified-menu .nick {display: none !important}
+
+.menuwrap.ex-unified-menu .ex-message-link {gap: 6px}
+
+.menuwrap.ex-unified-menu .ex-menu-icon {display: inline-block;
+ color: #F17B83;
+ font: 15px/1 Arial, sans-serif;
+ transform: translatey(-1px)}
+
+.menuwrap.ex-unified-menu em {display: inline-grid;
+ place-items: center;
+ min-width: 17px;
+ height: 17px;
+ margin-left: 5px;
+ padding: 0 4px !important;
+ color: #FFF;
+ background: var(--ex-red);
+ border: 1px solid #EF7A82;
+ border-radius: 50% !important;
+ font: 700 8px/1 'DM Mono', monospace}
+
+/* Dropdown nativi: restano assoluti e non ereditano il row-reverse. */
+.menuwrap.ex-unified-menu ul ul {top: 58px;
+ min-width: 190px;
+ padding: 5px;
+ direction: ltr;
+ line-height: normal;
+ background: #0A111C;
+ border: 1px solid #3B5067;
+ box-shadow: 0 16px 28px rgba(0, 0, 0, .48)}
+
+.menuwrap.ex-unified-menu ul ul li {display: block !important;
+ height: auto;
+ line-height: normal}
+
+.menuwrap.ex-unified-menu ul ul a {display: block !important;
+ height: auto !important;
+ padding: 9px 10px !important;
+ border: 0;
+ border-bottom: 1px solid #1D2E41;
+ color: #BDC8D3 !important;
+ font: 500 8px/1.35 'DM Mono', monospace;
+ text-align: left}
+
+.menuwrap.ex-unified-menu ul ul a:hover {color: #FFF !important;
+ background: #17283B;
+ box-shadow: inset 3px 0 var(--ex-red)}
+
+@media(max-width: 1180px) {.ex-menu-brand {flex-basis: 205px; padding-left: 15px !important}
+ .ex-menu-brand::after {left: 15px}
+ .ex-menu-brand strong {font-size: 25px}
+ .ex-menu-primary a {padding: 0 7px !important; font-size: 8px !important}
+ .menuwrap.ex-unified-menu > .right > li > a,
+ .menuwrap.ex-unified-menu > .left > li > a {padding: 0 7px !important}}
+
+@media(max-width: 930px) {.menuwrap.ex-unified-menu {flex-wrap: wrap;
+ padding-right: 0}
+
+ .ex-menu-brand {flex: 1 0 220px;
+ height: 58px !important}
+
+ .ex-menu-primary {order: 4;
+ flex: 0 0 100%;
+ justify-content: center;
+ overflow-x: auto;
+ border-top: 1px solid #34485F}
+
+ .menuwrap.ex-unified-menu > .right {margin-left: auto !important}}
+
+@media(max-width: 650px) {.menuwrap.ex-unified-menu {width: calc(100% - 10px);
+ min-height: 52px}
+
+ .ex-menu-brand {flex-basis: 155px;
+ height: 52px !important;
+ padding-left: 12px !important}
+
+ .ex-menu-brand strong {font-size: 21px}
+ .ex-menu-brand span {letter-spacing: 3px}
+ .ex-menu-brand::after {left: 12px; bottom: 7px}
+
+ .menuwrap.ex-unified-menu > .right > li,
+ .menuwrap.ex-unified-menu > .left > li,
+ .menuwrap.ex-unified-menu > .right > li > a,
+ .menuwrap.ex-unified-menu > .left > li > a,
+ .menuwrap.ex-unified-menu > .right > li > span,
+ .menuwrap.ex-unified-menu > .left > li > span {height: 52px}
+
+ .menuwrap.ex-unified-menu > .right > li > a,
+ .menuwrap.ex-unified-menu > .left > li > a {width: 38px;
+ padding: 0 !important;
+ overflow: hidden;
+ color: transparent !important;
+ font-size: 0}
+
+ .menuwrap.ex-unified-menu .ex-menu-icon {color: #F17B83 !important;
+ font-size: 16px}
+
+ .menuwrap.ex-unified-menu .avatar {width: 35px !important;
+ height: 35px !important;
+ margin-left: 5px}
+
+ .ex-menu-primary {justify-content: flex-start;
+ padding: 0 4px}
+
+ .ex-menu-primary a {flex: 0 0 auto;
+ height: 45px !important;
+ padding: 0 8px !important;
+ font-size: 8px !important;
+ line-height: 45px !important}}
+
+
+/*=========================================================
+ excelsior homepage module(.ex-dashboard)========================================================= */
+
+
+.ex-dashboard, .ex-dashboard * {box-sizing:border-box}
+.ex-dashboard {--ex-night: #070D18; --ex-navy: #0C1A2D; --ex-navy2: #132942; --ex-ink: #111724;
+ --ex-paper: #EEE5DF; --ex-paper2: #DED1CB; --ex-cream: #FFF6EF; --ex-red: #D9434F;
+ --ex-blue: #347BC4; --ex-gold: #D6AD5E; --ex-silver: #AEB9C5; --ex-muted: #6D6970;
+ width:min(1600px, 100%); margin: 0 auto; overflow:hidden; color:var(--ex-ink);
+ background:linear-gradient(rgba(7, 13, 24, .28), rgba(7, 13, 24, .35)), url('assets/hero-city.svg') center top/cover fixed;
+ border: 1px solid #40516B; box-shadow: 0 20px 55px rgba(0, 0, 0, .45); font: 13px/1.45 'Archivo Narrow', Arial, sans-serif; text-align:left}
+.ex-dashboard a {color:inherit; text-decoration:none} .ex-dashboard img {display:block; width: 100%; height:auto} .ex-dashboard button, .ex-dashboard input {font:inherit}
+.ex-topbar {min-height: 54px; display:flex; align-items:center; gap: 24px; padding: 0 18px; color: #E8EDF3; background:linear-gradient(180deg, #111B29, #070C13); border-bottom: 1px solid #4D5C70; box-shadow:inset 0 1px rgba(255, 255, 255, .08), 0 4px 15px rgba(0, 0, 0, .35); font-family:'DM Mono', monospace; text-transform:uppercase}
+.ex-brand {width: 245px; align-self:stretch; display:flex; flex-direction:column; justify-content:center; padding-left: 12px; border-right: 1px solid #334154; position:relative} .ex-brand:after {content:''; position:absolute; left: 12px; right: 28px; bottom: 8px; height: 2px; background:linear-gradient(90deg, var(--ex-red), var(--ex-blue), transparent)}
+.ex-brand strong {color: #F7ECDF; font: 800 italic 31px/1 'Syne', sans-serif; letter-spacing: -2px; text-shadow: 2px 2px 0 #93313B} .ex-brand span {color: #AAB9C9; font-size: 8px; letter-spacing: 5px}
+.ex-toplinks {display:flex; align-items:center; gap: 3px; flex: 1} .ex-toplinks a {padding: 18px 11px; border-bottom: 3px solid transparent; font-size: 10px} .ex-toplinks a:hover {color: #FFF; border-bottom-color:var(--ex-red); background:rgba(255, 255, 255, .035)}
+.ex-userbar {display:flex; align-items:center; gap: 18px; color: #DCE3EB; font-size: 16px} .ex-userbar b {display:inline-grid; place-items:center; width: 17px; height: 17px; margin-left: -5px; color: #FFF; background:var(--ex-red); border-radius: 50%; font-size: 8px} .ex-userdot {display:grid; place-items:center; width: 38px; height: 38px; color: #FFF; background:linear-gradient(135deg, var(--ex-red), var(--ex-blue)); border: 2px solid #D9C5B6; border-radius: 50%; font: 700 11px 'DM Mono'}
+.ex-hero {position:relative; min-height: 315px; background:linear-gradient(90deg, rgba(6, 12, 22, .22), rgba(6, 12, 22, .04) 50%, rgba(6, 12, 22, .45)), url('assets/hero-city.svg') center 44%/cover; border-bottom: 3px solid #24364C; overflow:hidden} .ex-hero:after {content:''; position:absolute; inset: 0; pointer-events:none; background:repeating-linear-gradient(0deg, rgba(255, 255, 255, .025) 0 1px, transparent 1px 4px)}
+.ex-hero-copy {position:relative; z-index: 3; width: 650px; margin: 0 auto; padding-top: 55px; text-align:center} .ex-hero-copy small {color: #F5E7DC; font: 500 13px 'DM Mono'; letter-spacing: 8px} .ex-hero-copy h1 {margin: 5px 0 -5px; color: #F0E4DC; font: 800 italic clamp(58px, 7vw, 100px)/.86 'Syne'; letter-spacing: -7px; -webkit-text-stroke: 1px #FFF; text-shadow: 0 4px 0 #A83743, 0 8px 0 #153A69, 0 13px 18px rgba(0, 0, 0, .55)} .ex-hero-copy h2 {display:inline-block; margin: 0; padding: 4px 21px; color: #F7E9DD; background:linear-gradient(90deg, transparent, rgba(8, 18, 34, .72), transparent); font: 600 13px 'DM Mono'; letter-spacing: 9px} .ex-hero-copy p {color: #FFF0E7; font: 400 10px/1.6 'DM Mono'; text-shadow: 0 2px 4px #06101F}
+.ex-button, .ex-mini-button {display:inline-block; text-align:center; text-transform:uppercase} .ex-button {margin-top: 10px; padding: 10px 20px; font: 600 10px 'DM Mono'; letter-spacing: 1px} .ex-button-primary {color: #FFF!important; background: linear-gradient(#E96069,#BD3441); border: 1px solid #F7A3A8; box-shadow:inset 0 1px rgba(255, 255, 255, .55), 0 4px 10px rgba(0, 0, 0, .3)} .ex-button-primary:hover {filter:brightness(1.12)}
+.ex-polaroids {position:absolute; z-index: 3; left: 30px; top: 34px; width: 285px; height: 230px} .ex-polaroid {position:absolute; width: 135px; padding: 7px 7px 25px; background: #EEE5DD; border: 1px solid #9C8F8B; box-shadow: 4px 7px 13px rgba(0, 0, 0, .45)} .ex-polaroid img {height: 105px; object-fit:cover} .ex-polaroid span {display:block; margin-top: 5px; font: 12px 'DM Mono'; text-align:center} .ex-polaroid-a {left: 0; top: 0; transform:rotate(-6deg)} .ex-polaroid-b {left: 112px; top: 65px; transform:rotate(7deg)}
+.ex-window {position:relative; overflow:hidden; background:linear-gradient(rgba(255, 255, 255, .16), transparent), repeating-linear-gradient(0deg, rgba(51, 39, 45, .024) 0 1px, transparent 1px 4px), var(--ex-paper); border: 2px solid #758092; box-shadow:inset 0 1px rgba(255, 255, 255, .75), inset 0 -2px rgba(40, 46, 57, .12), 0 5px 14px rgba(0, 0, 0, .35)}
+.ex-window:before, .ex-window:after {content:''; position:absolute; z-index: 2; bottom: 5px; width: 10px; height: 10px; pointer-events:none} .ex-window:before {left: 5px; border-left: 1px solid #7D7377; border-bottom: 1px solid #7D7377} .ex-window:after {right: 5px; border-right: 1px solid #7D7377; border-bottom: 1px solid #7D7377}
+.ex-window-title {min-height: 29px; display:flex; align-items:center; justify-content:space-between; padding: 5px 10px; color: #E8EDF3; background:linear-gradient(180deg, #26374B, #101B29); border-bottom: 1px solid #52657C; box-shadow:inset 0 1px rgba(255, 255, 255, .15); font: 500 10px 'DM Mono'; letter-spacing:.5px; text-transform:uppercase} .ex-window-title span:before {content:'✦ '; margin-right: 7px; color:var(--ex-red)} .ex-window-title i {font-style:normal; color: #B9C3CE; letter-spacing: 5px} .ex-window-body {padding: 13px}
+.ex-welcome-card {position:absolute; z-index: 5; right: 23px; top: 28px; width: 245px} .ex-welcome-card b {font: 700 14px 'DM Mono'; letter-spacing: 1px} .ex-welcome-card p {font: 10px/1.6 'DM Mono'} .ex-welcome-card em {color: #A63142} .ex-signal {margin: 10px 0; padding: 5px 0; color: #8D3850; border-top: 1px solid #8C7D80; border-bottom: 1px solid #8C7D80; letter-spacing: 10px; text-align:center}
+.ex-mini-button {min-width: 100px; padding: 6px 12px; color: #26303D!important; background: linear-gradient(#F8ECE4,#D8C9C5); border: 1px solid #92888D; font: 500 8px 'DM Mono'} .ex-mini-button:hover {color: #FFF!important; background: linear-gradient(#D95862,#B83642)}
+.ex-main-grid {display:grid; grid-template-columns: 235px minmax(0, 1fr) 295px; gap: 13px; padding: 13px; background:linear-gradient(rgba(6, 12, 22, .35), rgba(6, 12, 22, .35)), url('assets/hero-city.svg') center/cover fixed} .ex-left, .ex-center, .ex-right {display:flex; flex-direction:column; gap: 12px; min-width: 0}
+.ex-quicklinks {display:grid; gap: 7px} .ex-quicklinks a {display:flex; align-items:center; gap: 8px; font: 600 9px 'DM Mono'; text-transform:uppercase} .ex-quicklinks a:hover {padding-left: 5px; color:var(--ex-red)} .ex-quicklinks i {width: 18px; color:var(--ex-blue); font-style:normal; text-align:center; font-size: 14px}
+.ex-online {color: #EDF4FB; background:linear-gradient(145deg, #132942, #091421); border-color: #6B7F98} .ex-online .ex-window-body {text-align:center} .ex-online p {margin: 0 0 6px; font: 9px 'DM Mono'} .ex-online strong {display:block; color: #F0747C; font: 34px/1 'Syne'; text-shadow: 0 2px #06101D} .ex-online span {display:block; margin-bottom: 7px; color: #C0CCDA; font: 8px 'DM Mono'}
+.ex-arrivals {display:grid; gap: 6px} .ex-arrivals>div {display:grid; grid-template-columns: 26px 1fr auto; align-items:center; gap: 8px; font: 8px 'DM Mono'} .ex-arrivals img {width: 26px; height: 26px; border: 1px solid #667386; border-radius: 50%; object-fit:cover} .ex-arrivals b {text-transform:uppercase} .ex-arrivals time {color: #6D6970}
+.ex-event-card {min-height: 190px; background:linear-gradient(180deg, transparent, rgba(4, 9, 17, .9)), url('assets/sector-cosmic.svg') center/cover} .ex-event-overlay {position:absolute; left: 14px; right: 14px; bottom: 14px; color: #FFF} .ex-event-overlay small, .ex-event-overlay p {font: 8px 'DM Mono'; text-transform:uppercase} .ex-event-overlay h3 {margin: 2px 0; color: #FF6973; font: 800 italic 33px/.85 'Syne'; text-shadow: 2px 2px #143F73} .ex-event-overlay a {display:inline-block; padding: 6px 12px; color: #FFF; background:var(--ex-red); font: 600 8px 'DM Mono'; text-transform:uppercase}
+.ex-zone-grid {display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap: 10px} .ex-zone {overflow:hidden; background: #E7DBD5; border: 1px solid #A8999B; box-shadow: 2px 3px 7px rgba(27, 31, 44, .2); text-align:center; transition:.2s} .ex-zone:hover {transform:translatey(-4px); box-shadow: 3px 7px 13px rgba(27, 31, 44, .28)} .ex-zone img {height: 142px; object-fit:cover; border-bottom: 2px solid #213B60} .ex-zone div {min-height: 105px; padding: 10px} .ex-zone h3 {margin: 0 0 7px; font: 700 15px 'Syne'; letter-spacing:-.5px} .ex-zone p {min-height: 35px; margin: 0 0 7px; color: #4E4A50; font: 8px/1.45 'DM Mono'} .ex-zone span {color: #AD3441; font: 500 8px 'DM Mono'; text-transform:uppercase} .ex-dots {display:flex; justify-content:center; gap: 5px; margin-top: 8px} .ex-dots i {width: 7px; height: 7px; background: #BDADB0; border: 1px solid #776A70; border-radius: 50%} .ex-dots i:first-child {background:var(--ex-red)}
+.ex-hero-grid {display:grid; grid-template-columns:repeat(3, 1fr); gap: 11px} .ex-hero-grid article {display:grid; grid-template-columns: 46% 54%; min-height: 176px; background: #E7DBD5; border: 1px solid #A8999B} .ex-hero-grid article>img {height: 176px; object-fit:cover; border-right: 1px solid #A8999B} .ex-hero-grid article>div {padding: 14px 10px; font: 8px/1.55 'DM Mono'} .ex-hero-grid h3 {margin: 0; font: 700 16px 'Syne'} .ex-hero-grid b {color: #B2313E; text-transform:uppercase} .ex-hero-grid p {margin: 8px 0} .ex-hero-grid a {display:block; padding: 5px; color: #FFF; background: #17283E; text-align:center; text-transform:uppercase} .ex-motto {margin-top: 10px; padding: 6px; color: #263246; border-top: 1px solid #A8999B; border-bottom: 1px solid #A8999B; font: 8px 'DM Mono'; letter-spacing: 1px; text-align:center; text-transform:uppercase}
+.ex-hq-grid {display:grid; grid-template-columns:repeat(4, 1fr); gap: 10px} .ex-hq-grid a {position:relative; min-height: 155px; overflow:hidden; border: 1px solid #6D7786} .ex-hq-grid img {height: 155px; object-fit:cover} .ex-hq-grid a:after {content:''; position:absolute; inset: 35% 0 0; background:linear-gradient(transparent, rgba(5, 10, 18, .92))} .ex-hq-grid b, .ex-hq-grid span {position:absolute; z-index: 2; left: 10px; right: 8px; color: #FFF} .ex-hq-grid b {bottom: 23px; font: 600 12px 'Syne'} .ex-hq-grid span {bottom: 9px; color: #C8D0D9; font: 8px 'DM Mono'}
+.ex-photo-strip {display:flex; justify-content:center; align-items:flex-end; gap: 4px; min-height: 96px; padding: 8px 20px; overflow:hidden} .ex-photo-strip figure {width: 115px; margin: 0; padding: 5px 5px 16px; background: #E7DBD5; border: 1px solid #96888A; box-shadow: 3px 5px 9px rgba(0, 0, 0, .4)} .ex-photo-strip figure:nth-child(odd) {transform:rotate(-4deg)} .ex-photo-strip figure:nth-child(even) {transform:rotate(4deg)} .ex-photo-strip img {height: 75px; object-fit:cover}
+.ex-worldmap {position:relative; background: #08121F} .ex-worldmap img {height: 260px; object-fit:cover} .ex-worldmap span {position:absolute; right: 10px; bottom: 8px; color: #DBE4ED; font: 8px 'DM Mono'} .ex-worldmap span::first-letter {color: #5BE08D}
+.ex-briefing {position:relative; min-height: 190px; padding: 22px 20px; background:repeating-linear-gradient(0deg, transparent 0 28px, rgba(79, 94, 117, .16) 29px 30px), #E8DED6; transform:rotate(-1deg)} .ex-briefing:before {content:''; position:absolute; right: 15px; top: -9px; width: 85px; height: 23px; background:rgba(205, 67, 78, .55); transform:rotate(8deg)} .ex-briefing p {margin: 0; font: 12px/28px 'DM Mono'} .ex-briefing time {display:inline-block; width: 58px; color: #7C303D} .ex-briefing strong {position:absolute; right: 18px; bottom: 23px; color: #D04A56; font: 700 20px 'Syne'; transform:rotate(-9deg)}
+.ex-login {display:grid; gap: 8px} .ex-login label {position:relative} .ex-login input {width: 100%; height: 29px; padding: 4px 30px 4px 8px; color: #172033; background: #F5E7DF; border: 1px solid #A69699; outline:none; font: 8px 'DM Mono'; text-transform:uppercase} .ex-login i {position:absolute; right: 8px; top: 5px; color:var(--ex-red); font-style:normal} .ex-login button {justify-self:center; padding: 7px 14px; color: #FFF; background: linear-gradient(#DF5963,#B93440); border: 1px solid #E88F95; font: 600 8px 'DM Mono'; text-transform:uppercase}
+.ex-news {margin: 0; padding: 0; list-style:none} .ex-news li {position:relative; padding: 6px 3px 6px 16px; border-bottom: 1px dotted #97898D; font: 8px/1.4 'DM Mono'} .ex-news li:before {content:'�'; position:absolute; left: 4px; color:var(--ex-red); font-size: 14px}
+.ex-footer {min-height: 48px; display:grid; grid-template-columns: 1fr auto 1fr; align-items:center; padding: 7px 16px; color: #C7D0DA; background:linear-gradient(180deg, #162538, #08111D); border-top: 1px solid #52647A; font: 8px 'DM Mono'; text-transform:uppercase} .ex-footer nav {display:flex} .ex-footer a {padding: 0 16px; border-right: 1px solid #4F5E71} .ex-footer a:last-child {border: 0} .ex-footer>div:last-child {text-align:right}
+.ex-dashboard *::-webkit-scrollbar {width: 6px; height: 6px} .ex-dashboard *::-webkit-scrollbar-track {background: #D7CBC7} .ex-dashboard *::-webkit-scrollbar-thumb {background: #304D72; border: 1px solid #D7CBC7}
+@media(max-width: 1180px) {.ex-main-grid {grid-template-columns: 210px minmax(0, 1fr) 255px} .ex-zone-grid {grid-template-columns:repeat(2, 1fr)} .ex-hero-grid {grid-template-columns: 1fr} .ex-hero-grid article {grid-template-columns: 150px 1fr} .ex-hq-grid {grid-template-columns:repeat(2, 1fr)} .ex-toplinks a {padding: 18px 7px} .ex-hero-copy {width: 48%}}
+@media(max-width: 900px) {.ex-toplinks {flex-wrap:wrap} .ex-brand {width: 210px} .ex-hero {min-height: 390px} .ex-polaroids {transform:scale(.78); transform-origin:left top} .ex-hero-copy {width: 100%; padding: 80px 250px 0 220px} .ex-welcome-card {width: 215px} .ex-main-grid {grid-template-columns: 1fr 1fr} .ex-center {grid-column: 1/-1; grid-row: 1} .ex-left {grid-column: 1; grid-row: 2} .ex-right {grid-column: 2; grid-row: 2}}
+@media(max-width: 650px) {.ex-topbar {display:block; padding: 8px} .ex-brand {width: 100%; height: 48px; border-right: 0; border-bottom: 1px solid #334154} .ex-toplinks {justify-content:center} .ex-toplinks a {padding: 7px} .ex-userbar {display:none} .ex-hero {min-height: 500px} .ex-polaroids {left: 50%; transform:translatex(-50%) scale(.68); transform-origin:top center} .ex-hero-copy {padding: 190px 12px 0} .ex-hero-copy h1 {font-size: 55px; letter-spacing: -4px} .ex-welcome-card {position:relative; right:auto; top:auto; width:calc(100% - 24px); margin: 25px auto 0} .ex-main-grid {display:flex; flex-direction:column} .ex-zone-grid, .ex-hq-grid {grid-template-columns: 1fr} .ex-hero-grid article {grid-template-columns: 115px 1fr} .ex-photo-strip {justify-content:flex-start; overflow-x:auto} .ex-photo-strip figure {flex: 0 0 115px} .ex-footer {grid-template-columns: 1fr; gap: 10px; text-align:center} .ex-footer nav {justify-content:center; flex-wrap:wrap} .ex-footer>div:last-child {text-align:center}}
+/* La vecchia .ex-topbar non viene pi� usata: la navigazione � ora la .menuwrap Forumfree. */
+.ex-dashboard > .ex-topbar {display: none !important}
+
+.menuwrap .search {display:none !important}
+.menuwrap .search input {display:none !important}
+
+.stats .skin_tbl.top {display:none !important}
+.stats .skin_tbl.bottom {display:none !important}

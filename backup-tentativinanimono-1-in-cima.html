@@ -1,0 +1,72 @@
+<!-- ========================================================= 
+ EXCELSIOR — MENU UNIFICATO FORUMFREE 
+ 
+ Incolla questo blocco nell'HTML globale/header del forum. 
+ Il contenuto del template viene spostato automaticamente 
+ dentro la .menuwrap già generata da Forumfree. 
+ ========================================================= --> 
+ 
+<template id="ex-unified-menu-template"> 
+ <a class="ex-menu-brand" href="/"> 
+ <strong>EXCELSIOR</strong> 
+ <span>heroic network</span> 
+ </a> 
+ 
+ <nav class="ex-menu-primary" aria-label="Navigazione principale"> 
+ <a href="/">home</a> 
+ <a href="#">timeline</a> 
+ <a href="#">heroes</a> 
+ <a href="#">factions</a> 
+ <a href="#">multiverse</a> 
+ <a href="#">missions</a> 
+ <a href="#">archives</a> 
+ </nav> 
+</template> 
+ 
+<script type="text/javascript"> 
+document.addEventListener('DOMContentLoaded', function () { 
+ const menuwrap = document.querySelector('.menuwrap'); 
+ const template = document.querySelector('#ex-unified-menu-template'); 
+ 
+ if (!menuwrap || !template || menuwrap.classList.contains('ex-unified-menu')) { 
+ return; 
+ } 
+ 
+ menuwrap.classList.add('ex-unified-menu'); 
+ 
+ const fragment = template.content.cloneNode(true); 
+ const brand = fragment.querySelector('.ex-menu-brand'); 
+ const primaryNav = fragment.querySelector('.ex-menu-primary'); 
+ 
+ /* Logo e navigazione vengono inseriti prima dei menu nativi. */ 
+ menuwrap.prepend(primaryNav); 
+ menuwrap.prepend(brand); 
+ 
+ /* Nasconde il nickname e riconosce il blocco che contiene l'avatar. */ 
+ menuwrap.querySelectorAll('.nick').forEach(function (nick) { 
+ nick.setAttribute('aria-hidden', 'true'); 
+ }); 
+ 
+ const avatar = menuwrap.querySelector('.avatar'); 
+ if (avatar) { 
+ const avatarItem = avatar.closest('li') || avatar.parentElement; 
+ if (avatarItem) avatarItem.classList.add('ex-avatar-item'); 
+ } 
+ 
+ /* Aggiunge l'icona alla voce Messaggi senza dipendere dalla lingua esatta. */ 
+ const links = Array.from(menuwrap.querySelectorAll('a')); 
+ const messageLink = links.find(function (link) { 
+ const text = (link.textContent || '').toLowerCase(); 
+ const href = (link.getAttribute('href') || '').toLowerCase(); 
+ return text.includes('messag') || text.includes('posta') || text.includes('inbox') || 
+ href.includes('msg') || href.includes('messag') || href.includes('inbox'); 
+ }); 
+ 
+ if (messageLink && !messageLink.querySelector('.ex-menu-icon')) { 
+ messageLink.classList.add('ex-message-link'); 
+ messageLink.insertAdjacentHTML('afterbegin', '<span class="ex-menu-icon" aria-hidden="true">&#9993;</span>'); 
+ } 
+ 
+ template.remove(); 
+}); 
+</script>
