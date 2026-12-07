@@ -1,0 +1,65 @@
+<!-- GRISHAVERSE - HOMEPAGE: il paesaggio di Ravka sotto la neve con l'eclissi, l'almanacco (santo del giorno, stagione, cielo su Os Alta e Ketterdam), la Faglia d'Ombra che attraversa la pagina, gli ordini della Piccola Scienza, i dispacci, le ultime attivita', chi e' a corte e i nuovi volti. Stile in gv.css, script in gv.js (GitHub: remonplague/Grishaverse-GDR).
+     data-gv-year: l'anno di gioco da mostrare nell'almanacco (vuoto = nessun anno). -->
+<section class="gv-hero" id="gv-land" aria-label="Benvenuto nel Grishaverse">
+<div class="gv-hero-bg" aria-hidden="true"></div>
+<canvas class="gv-snow" aria-hidden="true"></canvas>
+<div class="gv-hero-frame" aria-hidden="true"></div>
+<div class="gv-hero-grid">
+<div class="gv-hero-t">
+<p class="gv-k"><span>Ravka</span><span>Kerch</span><span>Fjerda</span><span>il mondo</span></p>
+<div class="gv-emblem" aria-hidden="true"><svg viewBox="0 0 160 160"><g class="gv-em-rays"><path d="M80 6v18M80 136v18M6 80h18M136 80h18M27.7 27.7l12.7 12.7M119.6 119.6l12.7 12.7M27.7 132.3l12.7-12.7M119.6 40.4l12.7-12.7"/><path class="s" d="M51.7 11.6l4.6 11.1M103.7 137.3l4.6 11.1M11.6 108.3l11.1-4.6M137.3 56.3l11.1-4.6M108.3 11.6l-4.6 11.1M56.3 137.3l-4.6 11.1M11.6 51.7l11.1 4.6M137.3 103.7l11.1 4.6"/></g><circle class="gv-em-ring" cx="80" cy="80" r="44"/><circle class="gv-em-ring b" cx="80" cy="80" r="38"/><circle class="gv-em-sun" cx="80" cy="80" r="31"/><circle class="gv-em-moon" cx="80" cy="80" r="30"/></svg></div>
+<h1 class="gv-word">Grishaverse</h1>
+<p class="gv-sub">gioco di ruolo &middot; personaggi originali</p>
+<p class="gv-lede">Ravka &egrave; spezzata in due da un mare di tenebra che nessuno sa attraversare senza perdere qualcuno. A ovest i porti, a est la corona; a nord Fjerda affila i coltelli, a sud Shu Han aspetta. A Ketterdam, intanto, ogni cosa ha un prezzo. Si dice che un giorno nascer&agrave; qualcuno capace di portare la luce nella Faglia. Si dice anche che l&rsquo;Oscuro lo stia gi&agrave; cercando.</p>
+<div class="gv-cta"><a class="gv-btn is-main" href="/?f=65123397">Scrivi la scheda</a><a class="gv-btn" href="/?f=65123394">Il Manuale</a><a class="gv-btn is-ghost" href="/?f=65123398">Prenota un volto</a></div>
+</div>
+<aside class="gv-almanac" data-gv-cal="1" data-gv-year="" aria-label="Almanacco del giorno">
+<header class="gv-al-h"><i class="gv-i" data-ico="calendar"></i><b>Almanacco</b><small>calendario di Ravka</small></header>
+<div class="gv-al-date"><b data-cal="d">&middot;</b><span class="gv-al-wd" data-cal="wd">&nbsp;</span><span class="gv-al-my"><i data-cal="m">&nbsp;</i> <i data-cal="y"></i></span></div>
+<p class="gv-al-season"><b data-cal="season">&nbsp;</b><span data-cal="seasontxt"></span></p>
+<div class="gv-al-saint"><i class="gv-i" data-ico="candle"></i><div><small>Si festeggia</small><b data-cal="saint">&nbsp;</b><em data-cal="saintq"></em></div></div>
+<p class="gv-al-feast" data-cal="feast"></p>
+<div class="gv-al-wx">
+<div class="gv-wx" data-gv-wx="osalta"><i class="gv-i gv-wx-i" data-ico="cloud"></i><span><small>Os Alta</small><b class="gv-wx-t">--&deg;</b><em class="gv-wx-d">il corriere &egrave; in viaggio&hellip;</em></span></div>
+<div class="gv-wx" data-gv-wx="ketterdam"><i class="gv-i gv-wx-i" data-ico="cloud"></i><span><small>Ketterdam</small><b class="gv-wx-t">--&deg;</b><em class="gv-wx-d">il corriere &egrave; in viaggio&hellip;</em></span></div>
+</div>
+</aside>
+</div>
+<div class="gv-faglia">
+<div class="gv-faglia-fog" aria-hidden="true"><i></i><i></i><i></i></div>
+<svg class="gv-faglia-skiff" viewBox="0 0 48 32" aria-hidden="true"><path d="M3 24h42l-5 6H8z"/><path d="M24 3v21M24 4l14 17H24M24 7l-10 14h10"/></svg>
+<div class="gv-faglia-t"><b>La Faglia d&rsquo;Ombra</b><span data-gv-fold="1">Nessuno l&rsquo;ha ancora attraversata. Per ora.</span></div>
+<a class="gv-faglia-go" href="/?f=65123403">Attraversa</a>
+</div>
+</section>
+
+<section class="gv-science-strip" aria-label="La Piccola Scienza">
+<header class="gv-ss-h"><p class="gv-kk">La Piccola Scienza</p><h2>Tre ordini, due luci</h2><p class="gv-ss-l">Simile attrae simile. I Grisha non creano dal nulla: ascoltano il mondo e lo piegano. Tutti gli altri si arrangiano con lame, monete e bugie.</p></header>
+<div class="gv-summ-row">
+<div class="gv-summ is-sun"><span class="gv-summ-k" aria-hidden="true"></span><span class="gv-summ-t"><small>Evocatore del Sole</small><b data-gv-summ="sole">la luce non &egrave; ancora arrivata</b></span></div>
+<div class="gv-summ is-shadow"><span class="gv-summ-k" aria-hidden="true"></span><span class="gv-summ-t"><small>Evocatore d&rsquo;Ombra</small><b data-gv-summ="ombra">il buio aspetta un nome</b></span></div>
+</div>
+<div class="gv-orders" data-gv-orders="1"></div>
+</section>
+
+<section class="gv-hall" id="gv-hall" aria-label="Il salotto">
+<div class="gv-dispatches gv-panel">
+<p class="gv-kk"><i class="gv-i" data-ico="letter"></i>Dispacci</p>
+<a class="gv-letter" href="/?f=65102363"><time><b>07</b>dic</time><span><b>La Faglia si apre</b><small>Il Grishaverse GDR apre i battenti: Ravka, Ketterdam e il mondo intero aspettano le vostre storie.</small></span><span class="gv-seal" aria-hidden="true"></span></a>
+<a class="gv-letter" href="/?f=65123394"><time><b>07</b>dic</time><span><b>Il Manuale &egrave; aperto</b><small>Regolamento, ambientazione, One More Notch e le classi: compresi i due Evocatori.</small></span><span class="gv-seal" aria-hidden="true"></span></a>
+<a class="gv-letter" href="/?f=65123399"><time><b>07</b>dic</time><span><b>Cercasi legami</b><small>Fratelli d&rsquo;orfanotrofio, compagni d&rsquo;arme e debiti da riscuotere: in Richieste e legami.</small></span><span class="gv-seal" aria-hidden="true"></span></a>
+</div>
+<div class="gv-latest al-latest gv-panel">
+<p class="gv-kk"><i class="gv-i" data-ico="scroll"></i>Ultime attivit&agrave;</p>
+<div class="wg-hub"></div>
+</div>
+<div class="gv-side">
+<div class="gv-court gv-panel"><p class="gv-kk"><i class="gv-i" data-ico="candle"></i>A corte adesso</p><ul class="gv-court-l" data-gv-online="1"><li class="is-none">Le candele si stanno accendendo&hellip;</li></ul></div>
+<div class="gv-staff gv-panel"><p class="gv-kk"><i class="gv-i" data-ico="sun"></i>Lo staff</p><div class="tc-staff-list" data-auto="1"><span class="tc-mem"><span class="tc-pic">S</span><span class="tc-mem-t"><b>Skylark</b><small>amministrazione</small></span></span></div></div>
+</div>
+</section>
+
+<section class="gv-faces gv-panel" aria-label="Nuovi volti">
+<header class="gv-faces-h"><p class="gv-kk">L&rsquo;iconostasi</p><h2>Nuovi volti</h2><a href="/?f=65123396">Tutte le schede</a></header>
+<div class="gv-faces-row"><span class="gv-empty">Il primo volto approvato comparir&agrave; qui, in cornice d&rsquo;oro.</span></div>
+</section>
