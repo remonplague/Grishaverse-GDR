@@ -48,7 +48,7 @@
     '#al-gate .fg-cut{position:absolute;z-index:4;left:0;right:0;top:50%;height:2px;margin-top:-1px;background:linear-gradient(90deg,transparent,' + gold + ' 20%,#fff6dc 50%,' + gold + ' 80%,transparent);box-shadow:0 0 18px 4px rgba(242,207,122,.55),0 0 70px 20px rgba(242,207,122,.18);transform:scaleX(0);opacity:0;transition:transform 1.1s cubic-bezier(.7,0,.2,1) .3s,opacity .4s ease .3s,height 1.4s ease 1.3s,margin 1.4s ease 1.3s,box-shadow 1.4s ease 1.3s}' +
     '#al-gate.is-open .fg-cut{transform:scaleX(1);opacity:1;height:340px;margin-top:-170px;background:radial-gradient(ellipse 50% 50% at 50% 50%,rgba(242,207,122,.16),transparent 70%);box-shadow:none}' +
     /* il sole: un disco d\'oro che si accende */
-    '#al-gate .fg-sun{position:absolute;z-index:5;left:50%;top:50%;width:150px;height:150px;margin:-250px 0 0 -75px;opacity:0;transform:scale(.6);transition:opacity 1.6s ease 1.1s,transform 2.2s cubic-bezier(.2,.8,.2,1) 1.1s}' +
+    '#al-gate .fg-sun{position:absolute;z-index:5;left:50%;top:50%;width:150px;height:150px;margin:-330px 0 0 -75px;opacity:0;transform:scale(.6);transition:opacity 1.6s ease 1.1s,transform 2.2s cubic-bezier(.2,.8,.2,1) 1.1s}' +
     '#al-gate.is-open .fg-sun{opacity:1;transform:none}' +
     '#al-gate .fg-sun svg{width:100%;height:100%;overflow:visible}' +
     '#al-gate .fg-sun .r{stroke:' + gold + ';stroke-width:1;opacity:.75;transform-origin:75px 75px;animation:fg-rays 60s linear infinite}' +
@@ -75,7 +75,7 @@
     '#al-gate .fg-frame::before,#al-gate .fg-frame::after{content:"\\2726";position:absolute;top:-9px;padding:0 8px;background:' + ink + ';font:14px/1 Georgia,serif;color:' + gold + '}' +
     '#al-gate .fg-frame::before{left:50%;transform:translateX(-50%)}' +
     '#al-gate .fg-frame::after{top:auto;bottom:-8px;left:50%;transform:translateX(-50%)}' +
-    '@media (max-width:560px){#al-gate h1{font-size:56px}#al-gate .fg-sun{width:110px;height:110px;margin:-215px 0 0 -55px}}' +
+    '@media (max-width:560px){#al-gate h1{font-size:56px}#al-gate .fg-sun{width:110px;height:110px;margin:-285px 0 0 -55px}}' +
     '@media (prefers-reduced-motion:reduce){#al-gate .fg-dark,#al-gate .fg-sun .r,#al-gate .fg-sun .m{animation:none}}';
   document.head.appendChild(css);
   var rays = '';

@@ -465,7 +465,7 @@ var WG_CONFIG = {
         }).length;
         if (small)
           return (
-            '<div class="gv-att"><p title="' + a[1] + " (" + a[2] + "): " + rating + '"><b>' + a[1] + "</b><em>" + rating + "</em></p>" +
+            '<div class="gv-att"><p title="' + a[1] + " (" + a[2] + "): " + rating + '"><b>' + a[1].slice(0, 3) + "</b><em>" + rating + "</em></p>" +
             a[3]
               .map(function (x) {
                 var n = actVal(c, x[0]);
