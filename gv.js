@@ -2054,7 +2054,7 @@ var WG_CONFIG = {
           return;
         }
         fl();
-        var m = head && first && l.match(/^([^:]{2,48}):\s*(.*)$/);
+        var m = head && first && l.match(/^([^:]{2,48}):\s*((?![\sa-z\u00e0-\u00f9]).*)$/);
         if (m) h += '<h4 class="av-ft-n">' + esc(m[1]) + "</h4>" + (m[2] ? "<p>" + esc(m[2]) + "</p>" : "");
         else h += "<p>" + esc(l) + "</p>";
         first = false;
