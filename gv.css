@@ -4528,21 +4528,84 @@ html.wg-light .gv-veil-who b{color:#1c1a17}
 .av-cat-fjerda{--engr:url("https://upload.wikimedia.org/wikipedia/commons/b/bb/Dore-I_had_done_a_hellish_thing.jpg")}
 
 /* ---------- homepage: l'atto in corso ---------- */
-html body .gv-act{position:relative; display:grid!important; grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)!important; min-height:360px; margin:0 0 34px; overflow:hidden; border:1px solid var(--line3); background:var(--panel)}
-html body .gv-act > .gv-act-img{position:relative; display:block!important; width:100%!important; height:100%!important; min-width:0; min-height:300px!important; background:#777 url("https://upload.wikimedia.org/wikipedia/commons/a/a9/Inferno_Canto_3_Charon_strikes_lines_107-108.jpg") center 12% / 118% auto no-repeat; background-blend-mode:luminosity; filter:contrast(1.1) brightness(.85)}
-html.wg-light .gv-act-img{filter:contrast(1.05) brightness(1)}
-.gv-act-img::after{content:''; position:absolute; inset:0; background:linear-gradient(90deg, transparent 55%, var(--panel)), var(--engrave); mix-blend-mode:normal}
-html body .gv-act-t{text-align:left!important; align-items:flex-start; position:relative; display:flex; flex-direction:column; justify-content:center; gap:14px; padding:38px 42px}
-.gv-act-t h2{margin:0!important; font:400 clamp(38px,4.4vw,58px)/1 var(--f-display)!important; color:var(--text-strong)!important}
-.gv-act-t h2 em{font-style:italic; color:var(--gold-text)}
-.gv-act-l{margin:0!important; font:400 18px/1.6 var(--f-text); color:var(--soft)}
-.gv-act-meta{display:flex; flex-wrap:wrap; align-items:center; gap:10px 22px; font:400 11px/1.4 var(--f-mono); letter-spacing:.18em; text-transform:uppercase; color:var(--muted)}
+html body .gv-atto{position:relative; display:grid!important; grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)!important; min-height:360px; margin:0 0 34px; overflow:hidden; border:1px solid var(--line3); background:var(--panel)}
+html body .gv-atto > .gv-atto-img{position:relative; display:block!important; width:100%!important; height:100%!important; min-width:0; min-height:300px!important; background:#777 url("https://upload.wikimedia.org/wikipedia/commons/a/a9/Inferno_Canto_3_Charon_strikes_lines_107-108.jpg") center 12% / 118% auto no-repeat; background-blend-mode:luminosity; filter:contrast(1.1) brightness(.85)}
+html.wg-light .gv-atto-img{filter:contrast(1.05) brightness(1)}
+.gv-atto-img::after{content:''; position:absolute; inset:0; background:linear-gradient(90deg, transparent 55%, var(--panel)), var(--engrave); mix-blend-mode:normal}
+html body .gv-atto-t{text-align:left!important; align-items:flex-start; position:relative; display:flex; flex-direction:column; justify-content:center; gap:14px; padding:38px 42px}
+.gv-atto-t h2{margin:0!important; font:400 clamp(38px,4.4vw,58px)/1 var(--f-display)!important; color:var(--text-strong)!important}
+.gv-atto-t h2 em{font-style:italic; color:var(--gold-text)}
+.gv-atto-l{margin:0!important; font:400 18px/1.6 var(--f-text); color:var(--soft)}
+.gv-atto-meta{display:flex; flex-wrap:wrap; align-items:center; gap:10px 22px; font:400 11px/1.4 var(--f-mono); letter-spacing:.18em; text-transform:uppercase; color:var(--muted)}
 .gv-clock{display:inline-flex; align-items:center; gap:10px}
 .gv-clock svg{width:34px; height:34px}
 .gv-clock .seg{fill:transparent; stroke:var(--gold); stroke-width:1}
 .gv-clock .seg.on{fill:var(--gold)}
-.gv-act-cta{display:flex; flex-wrap:wrap; justify-content:flex-start!important; gap:10px; margin-top:6px}
-.gv-act-cr{position:absolute; left:12px; bottom:8px; z-index:2; font:italic 12px var(--f-title); color:rgba(246,239,225,.65)}
-@media (max-width:860px){html body .gv-act{grid-template-columns:1fr!important} .gv-act-img::after{background:linear-gradient(180deg, transparent 50%, var(--panel)), var(--engrave)} .gv-act-t{padding:26px 22px}}
+.gv-atto-cta{display:flex; flex-wrap:wrap; justify-content:flex-start!important; gap:10px; margin-top:6px}
+.gv-atto-cr{position:absolute; left:12px; bottom:8px; z-index:2; font:italic 12px var(--f-title); color:rgba(246,239,225,.65)}
+@media (max-width:860px){html body .gv-atto{grid-template-columns:1fr!important} .gv-atto-img::after{background:linear-gradient(180deg, transparent 50%, var(--panel)), var(--engrave)} .gv-atto-t{padding:26px 22px}}
 .gv-faces{display:none!important}
+
+/* =====================================================================
+   l'effetto dietro il ritratto: uno per classe (il sole resta il sole)
+   ===================================================================== */
+.gv-fxw{position:absolute; z-index:0; left:50%; top:-36px; width:96%; aspect-ratio:1; transform:translateX(-50%); pointer-events:none; color:var(--fxc, var(--vc)); filter:drop-shadow(0 0 6px color-mix(in srgb, var(--fxc, var(--vc)) 45%, transparent)); opacity:.82}
+.gv-fx{display:block; width:100%; height:100%; overflow:visible}
+.gv-fx *{transform-origin:0 0}
+html.wg-light .gv-fxw{opacity:.9; filter:none}
+/* i colori, classe per classe */
+.gv-fx-guaritore{--fxc:#e0a27c}
+.gv-fx-spaccacuori{--fxc:#c4383c}
+.gv-fx-cantaossa{--fxc:#d8cdb4}
+.gv-fx-sarto{--fxc:#d98a9c}
+.gv-fx-fabrikator{--fxc:#a98bd6}
+.gv-fx-squaller{--fxc:#a9c6e4}
+.gv-fx-inferni{--fxc:#f08a3a}
+.gv-fx-tidemaker{--fxc:#5fb0c4}
+.gv-fx-ombra{--fxc:#8d8aa8}
+.gv-fx-lama{--fxc:#c9ccd2}
+.gv-fx-segugio{--fxc:#c9a86a}
+.gv-fx-sanguisuga{--fxc:#8fc27a}
+.gv-fx-furtivo{--fxc:#b5b9d6}
+.gv-fx-imbonitore{--fxc:#d9ae4e}
+.gv-fx-ragno{--fxc:#c3c3c8}
+.gv-fx-sussurro{--fxc:#e6c77d}
+html.wg-light .gv-fx-cantaossa, html.wg-light .gv-fx-lama, html.wg-light .gv-fx-ragno{--fxc:#6f6758}
+html.wg-light .gv-fx-squaller, html.wg-light .gv-fx-furtivo{--fxc:#56708f}
+/* il moto */
+.gv-fx .fx-rot{animation:gvfx-rot 40s linear infinite}
+.gv-fx .fx-rot-slow{animation:gvfx-rot 110s linear infinite}
+.gv-fx .fx-rot-rev{animation:gvfx-rot 80s linear infinite reverse}
+.gv-fx .fx-ripple{animation:gvfx-ripple 4.8s ease-out infinite}
+.gv-fx .fx-beat{animation:gvfx-beat 1.9s ease-in-out infinite}
+.gv-fx .fx-ecg{stroke-dasharray:60 540; animation:gvfx-ecg 3.8s linear infinite}
+.gv-fx .fx-thread{stroke-dasharray:5 4; animation:gvfx-stitch 2.6s linear infinite}
+.gv-fx .fx-glint{transform-box:fill-box; transform-origin:50% 50%; animation:gvfx-glint 5.2s ease-in-out infinite}
+.gv-fx .fx-flame{animation:gvfx-flick 1.7s ease-in-out infinite}
+.gv-fx .fx-f1{animation:gvfx-fade 1.1s ease-in-out infinite alternate}
+.gv-fx .fx-f2{animation:gvfx-fade 1.5s ease-in-out infinite alternate-reverse}
+.gv-fx .fx-smoke path{animation:gvfx-smoke 7s ease-in-out infinite}
+.gv-fx .fx-smoke{animation:gvfx-rot 140s linear infinite reverse}
+.gv-fx .fx-glow{animation:gvfx-glow 6s ease-in-out infinite}
+.gv-fx .fx-bubble{transform-box:fill-box; transform-origin:50% 50%; animation:gvfx-bubble 6.6s ease-in infinite}
+.gv-fx .fx-drift{animation:gvfx-sway 12s ease-in-out infinite}
+.gv-fx .fx-twinkle{animation:gvfx-fade 2.4s ease-in-out infinite alternate}
+.gv-fx .fx-dangle{animation:gvfx-dangle 6s ease-in-out infinite}
+.gv-fx .fx-candle{transform-box:fill-box; transform-origin:50% 100%; animation:gvfx-candle 1.3s ease-in-out infinite alternate}
+@keyframes gvfx-rot{to{transform:rotate(360deg)}}
+@keyframes gvfx-ripple{0%{transform:scale(.82); opacity:0}25%{opacity:.85}100%{transform:scale(1.18); opacity:0}}
+@keyframes gvfx-beat{0%,40%,100%{transform:scale(1)}12%{transform:scale(1.05)}24%{transform:scale(1.02)}30%{transform:scale(1.045)}}
+@keyframes gvfx-ecg{to{stroke-dashoffset:-600}}
+@keyframes gvfx-stitch{to{stroke-dashoffset:-18}}
+@keyframes gvfx-glint{0%,70%,100%{opacity:0; transform:scale(.3)}80%{opacity:1; transform:scale(1.1)}}
+@keyframes gvfx-flick{0%,100%{transform:scale(1)}30%{transform:scale(1.035)}60%{transform:scale(.985)}80%{transform:scale(1.02)}}
+@keyframes gvfx-fade{from{opacity:.35}to{opacity:1}}
+@keyframes gvfx-smoke{0%,100%{opacity:.18}50%{opacity:.5}}
+@keyframes gvfx-glow{0%,100%{opacity:.65}50%{opacity:1}}
+@keyframes gvfx-bubble{0%{transform:translateY(0) scale(.6); opacity:0}15%{opacity:.9}100%{transform:translateY(-70px) scale(1.15); opacity:0}}
+@keyframes gvfx-sway{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+@keyframes gvfx-dangle{0%,100%{transform:translateY(0)}50%{transform:translateY(9px)}}
+@keyframes gvfx-candle{from{transform:scale(.85,.9); opacity:.75}to{transform:scale(1.05,1.12); opacity:1}}
+@media (prefers-reduced-motion:reduce){.gv-fx, .gv-fx *{animation:none!important}}
+@media (max-width:640px){.gv-fxw{top:-26px}}
 
