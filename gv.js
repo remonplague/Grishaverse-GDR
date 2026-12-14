@@ -2084,6 +2084,9 @@ var WG_CONFIG = {
         riserva: pick(F, "riserva", "stash"),
         abilita: pick(F, "abilita speciali", "abilita", "special abilities"),
         amplificatore: pick(F, "amplificatore", "amplifier"),
+        ferite: pick(F, "ferite", "harm"),
+        xp: pick(F, "esperienza", "xp"),
+        compagnia: pick(F, "compagnia", "crew", "banda"),
       };
       (window.GV_AZIONI || []).forEach(function (a) {
         a[3].forEach(function (z) {
